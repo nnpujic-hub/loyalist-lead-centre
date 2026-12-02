@@ -1,6 +1,22 @@
 import type { MarketingWrite } from "@/lib/marketing-input";
 import type { MarketingRelationship } from "@/lib/marketing-types";
 
+/** Read-only formula on Marketing Relationships: `LAST_MODIFIED_TIME()` (`fld7AdeN2b2kZcYcC`). */
+export const LAST_UPDATED_FIELD = "Last Updated At";
+
+export function resolveUpdatedAt(input: {
+  lastUpdatedAt?: string | null;
+  lastContactedAt?: string | null;
+  createdTime?: string | null;
+}): string | null {
+  const lastUpdated = input.lastUpdatedAt?.trim();
+  if (lastUpdated) return lastUpdated;
+  const contacted = input.lastContactedAt?.trim();
+  if (contacted) return contacted;
+  const created = input.createdTime?.trim();
+  return created || null;
+}
+
 type AirtableRecord = {
   id: string;
   createdTime?: string;
@@ -23,9 +39,16 @@ export function mapMarketingRecord(record: AirtableRecord): MarketingRelationshi
   const followUp = asString(fields["Next Follow-up"]).trim();
   const followUpDate = /^(\d{4}-\d{2}-\d{2})/.exec(followUp)?.[1] ?? null;
   const lastContacted = asString(fields["Last Contacted At"]).trim();
+  const createdTime = record.createdTime?.trim() || null;
+  const lastUpdated = asString(fields[LAST_UPDATED_FIELD]).trim();
   return {
     id: record.id,
-    createdTime: record.createdTime ?? null,
+    createdTime,
+    updatedAt: resolveUpdatedAt({
+      lastUpdatedAt: lastUpdated || null,
+      lastContactedAt: lastContacted || null,
+      createdTime,
+    }),
     organization: asString(fields.Organization),
     contactName: asString(fields["Contact Name"]),
     roleTitle: asString(fields["Role / Title"]),

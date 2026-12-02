@@ -4,8 +4,8 @@ import test from "node:test";
 import { META_LEADS_TABLE_ID, resolveMarketingTableId, SALES_LEADS_TABLE_ID } from "@/lib/marketing-guard";
 import { parseMarketingCreate, parseMarketingNote, parseMarketingUpdate } from "@/lib/marketing-input";
 import { parseNotesLog, prependNote } from "@/lib/marketing-notes";
-import { toAirtableFields } from "@/lib/marketing-record";
-import { compareRelationships, followUpState, matchesMarketingQuery } from "@/lib/marketing-view";
+import { mapMarketingRecord, toAirtableFields } from "@/lib/marketing-record";
+import { compareRelationships, followUpState, matchesMarketingQuery, recordTiming } from "@/lib/marketing-view";
 import type { MarketingRelationship } from "@/lib/marketing-types";
 
 const when = new Date("2026-11-20T01:55:00.000Z");
@@ -13,6 +13,7 @@ const when = new Date("2026-11-20T01:55:00.000Z");
 function relationship(partial: Partial<MarketingRelationship> & Pick<MarketingRelationship, "id" | "organization">): MarketingRelationship {
   return {
     createdTime: null,
+    updatedAt: null,
     contactName: "",
     roleTitle: "",
     relationshipType: "",
@@ -87,7 +88,45 @@ test("updates can clear optional fields and notes are a separate payload", () =>
   assert.equal(fields["Next Follow-up"], null);
   assert.equal(fields["Website / Social"], null);
   assert.equal(fields.Status, "On Hold");
+  assert.equal("Last Updated At" in fields, false);
   assert.equal(parseMarketingNote({ text: "  Sent the kit  " }), "Sent the kit");
+});
+
+test("created time comes from the Airtable record and last updated falls back in order", () => {
+  const withFormula = mapMarketingRecord({
+    id: "recMktPartner0001",
+    createdTime: "2026-11-01T18:00:00.000Z",
+    fields: {
+      Organization: "Kingston Home Builders Association",
+      "Last Updated At": "2026-12-02T08:15:00.000Z",
+      "Last Contacted At": "2026-11-20T15:00:00.000Z",
+    },
+  });
+  assert.equal(withFormula.createdTime, "2026-11-01T18:00:00.000Z");
+  assert.equal(withFormula.updatedAt, "2026-12-02T08:15:00.000Z");
+  assert.equal(
+    recordTiming(withFormula).summary,
+    "Created Nov 1, 2026 · Updated Dec 2, 2026, 3:15 AM",
+  );
+  assert.equal(
+    recordTiming(withFormula).exact,
+    "Created Nov 1, 2026, 1:00 PM ET · Updated Dec 2, 2026, 3:15 AM ET",
+  );
+
+  const fromContact = mapMarketingRecord({
+    id: "recMktPartner0002",
+    createdTime: "2026-11-01T18:00:00.000Z",
+    fields: { "Last Contacted At": "2026-11-20T15:00:00.000Z" },
+  });
+  assert.equal(fromContact.updatedAt, "2026-11-20T15:00:00.000Z");
+
+  const fromCreated = mapMarketingRecord({
+    id: "recMktPartner0003",
+    createdTime: "2026-11-01T18:00:00.000Z",
+    fields: {},
+  });
+  assert.equal(fromCreated.updatedAt, "2026-11-01T18:00:00.000Z");
+  assert.equal(recordTiming({ createdTime: null, updatedAt: null }).summary, "Created Unknown · Updated Unknown");
 });
 
 test("follow-ups due today sort ahead of later names", () => {
