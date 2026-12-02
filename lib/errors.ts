@@ -16,13 +16,19 @@ export function assertRecordId(id: string): void {
   }
 }
 
-export function jsonError(error: unknown): Response {
+export function assertMarketingRecordId(id: string): void {
+  if (!RECORD_ID.test(id)) {
+    throw new LeadError("That relationship could not be found.", 404);
+  }
+}
+
+export function jsonError(
+  error: unknown,
+  fallback = "The lead desk could not complete that. Try again in a moment.",
+): Response {
   if (error instanceof LeadError) {
     return Response.json({ error: error.message }, { status: error.status });
   }
   console.error(error);
-  return Response.json(
-    { error: "The lead desk could not complete that. Try again in a moment." },
-    { status: 500 },
-  );
+  return Response.json({ error: fallback }, { status: 500 });
 }
