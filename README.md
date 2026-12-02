@@ -1,8 +1,8 @@
 # Rural Building Solutions Lead Centre
 
-Sales desk for Meta ad leads. The team signs in with a shared password, works the Leads table in Airtable, and can run the same screens with sample data when no token is available.
+Sales desk for Meta ad leads, plus a separate marketing relationships book. The team signs in with a shared password, works the Leads table in Airtable, and can run the same screens with sample data when no token is available.
 
-New Meta leads are created in Leads by an Airtable automation. This app does not write to the META Leads table. It only reads and writes Leads (`tbl8sXU8IpSP5fGHt`) in the Lead Pipeline base (`app6E9VKmqQAaAu4j`), using field names. Select options (call outcome, close outcome, non-qualified reason, and the rest) are loaded from the Airtable metadata API at runtime.
+New Meta leads are created in Leads by an Airtable automation. This app does not write to the META Leads table. Sales screens only read and write Leads (`tbl8sXU8IpSP5fGHt`). Marketing screens only read and write Marketing Relationships (`tblAXIk5T4wOIWLho`). Both live in the Lead Pipeline base (`app6E9VKmqQAaAu4j`). Sales select options (call outcome, close outcome, non-qualified reason, and the rest) are loaded from the Airtable metadata API at runtime.
 
 Times are shown in America/Toronto.
 
@@ -51,7 +51,7 @@ Phone:
    - `data.records:read`
    - `data.records:write`
    - `schema.bases:read`
-4. Under Access, add **only** the Lead Pipeline base (`app6E9VKmqQAaAu4j`). Airtable grants a token to a whole base, not one table. This app still refuses every table except Leads, including META Leads.
+4. Under Access, add **only** the Lead Pipeline base (`app6E9VKmqQAaAu4j`). Airtable grants a token to a whole base, not one table. Sales routes still refuse every table except Leads. Marketing routes refuse every table except Marketing Relationships. Neither path reads or writes META Leads.
 5. Create the token and copy it once. It is the `AIRTABLE_TOKEN` value.
 
 `schema.bases:read` is what lets the app load single-select options (and see which fields exist) from `GET /v0/meta/bases/{baseId}/tables`. Missing fields are skipped instead of breaking the page. `Assigned To` is an Airtable collaborator field, so the assign list is people already present on Leads, not a hardcoded roster.
@@ -63,6 +63,7 @@ Phone:
 | `AIRTABLE_TOKEN` | Server only | Airtable personal access token |
 | `AIRTABLE_BASE_ID` | Server only | `app6E9VKmqQAaAu4j` |
 | `LEADS_TABLE_ID` | Server only | `tbl8sXU8IpSP5fGHt` |
+| `AIRTABLE_MARKETING_TABLE_ID` | Server only | Optional. Marketing Relationships table. Defaults to `tblAXIk5T4wOIWLho` |
 | `TEAM_PASSWORD` | Server only | Shared sales-team password |
 | `SESSION_SECRET` | Server only | Signs the `lh_session` httpOnly cookie |
 | `DEMO_MODE` | Server only | `true` uses sample leads and never calls Airtable |
@@ -94,6 +95,14 @@ The session cookie is `httpOnly`, `SameSite=Lax`, and `Secure` in production. It
 The password check lives in `lib/password.ts`. A valid sign-in calls `issueSessionToken` in `lib/session.ts`, which sets a signed httpOnly cookie. Pages and API routes only ask `readSession` / `requireSession` whether that cookie is valid.
 
 To plug this into Loyalist Homes OS or an SSO provider, replace the login route with the provider callback and issue a session (today the subject is `"team"`; it can become a user id). The dashboard, lead routes, and `proxy.ts` gate can stay as they are.
+
+## Marketing relationships
+
+`/marketing` is a separate book for partners, suppliers, media, and community contacts. It does not change lead counts, unread alerts, or sales reports. The list can be filtered by status and relationship type, and searched by organization, contact name, location, and summary.
+
+Adding a relationship writes only to Marketing Relationships. An optional initial note is prepended to Notes Log with an America/Toronto stamp and sets Last Contacted At. On a relationship, Add note does the same thing and leaves the other fields alone. Phone, email, and website open `tel:`, `mailto:`, and the link when those fields are filled in. Delete asks for confirmation, then removes that one record.
+
+`DEMO_MODE=true` uses sample relationships and does not call Airtable.
 
 ## Reports
 
