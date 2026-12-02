@@ -29,7 +29,13 @@ export function isRelationshipStatus(value: string): value is RelationshipStatus
 
 export type MarketingRelationship = {
   id: string;
+  /** Airtable `record.createdTime`. Shown as Created. */
   createdTime: string | null;
+  /**
+   * Airtable formula `Last Updated At` (`LAST_MODIFIED_TIME()`).
+   * Falls back to Last Contacted At, then createdTime, when the formula is empty.
+   */
+  updatedAt: string | null;
   organization: string;
   contactName: string;
   roleTitle: string;

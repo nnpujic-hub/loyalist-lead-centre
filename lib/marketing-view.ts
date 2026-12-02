@@ -1,4 +1,4 @@
-import { formatDate, formatDateTime, torontoToday } from "@/lib/format";
+import { formatDate, formatDateTime, TORONTO, torontoToday } from "@/lib/format";
 import type { MarketingRelationship } from "@/lib/marketing-types";
 
 export type FollowUpState = "overdue" | "due" | "upcoming" | "none";
@@ -50,6 +50,47 @@ export function websiteHref(website: string): string {
   if (!trimmed) return "";
   if (/^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed)) return trimmed;
   return `https://${trimmed}`;
+}
+
+export function formatTorontoDay(value: string | null | undefined): string {
+  if (!value) return "Unknown";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: TORONTO,
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  }).format(date);
+}
+
+export function exactTorontoTime(value: string | null | undefined): string {
+  if (!value) return "Unknown";
+  const formatted = formatDateTime(value);
+  return formatted === "—" ? "Unknown" : `${formatted} ET`;
+}
+
+export function recordTiming(item: { createdTime: string | null; updatedAt: string | null }): {
+  summary: string;
+  exact: string;
+  createdDay: string;
+  updatedWhen: string;
+  createdExact: string;
+  updatedExact: string;
+} {
+  const updated = item.updatedAt || item.createdTime;
+  const createdDay = formatTorontoDay(item.createdTime);
+  const updatedWhen = updated ? formatDateTime(updated) : "Unknown";
+  const createdExact = exactTorontoTime(item.createdTime);
+  const updatedExact = exactTorontoTime(updated);
+  return {
+    summary: `Created ${createdDay} · Updated ${updatedWhen === "—" ? "Unknown" : updatedWhen}`,
+    exact: `Created ${createdExact} · Updated ${updatedExact}`,
+    createdDay,
+    updatedWhen: updatedWhen === "—" ? "Unknown" : updatedWhen,
+    createdExact,
+    updatedExact,
+  };
 }
 
 export function contactedLabel(lastContactedAt: string | null, createdTime: string | null): string {

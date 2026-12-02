@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/button";
 import { draftPayload, emptyDraft, MarketingFields, type MarketingDraft } from "@/components/marketing-form";
 import { MarketingStatusBadge } from "@/components/marketing-status-badge";
+import { MarketingTiming } from "@/components/marketing-timing";
 import { Shell } from "@/components/shell";
 import { ApiError, api } from "@/lib/api-client";
 import { formatDateTime } from "@/lib/format";
@@ -315,7 +316,10 @@ function RelationshipCard({ item }: { item: MarketingRelationship }) {
         <h2 className="mt-2 font-display text-2xl uppercase tracking-wide">{item.organization || "Unnamed organization"}</h2>
         <p className="mt-1 text-sm text-navy">{contactLine(item.contactName, item.roleTitle)}</p>
         {item.summary ? <p className="mt-2 line-clamp-2 text-sm leading-6 text-ink">{item.summary}</p> : null}
-        <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+        <div className="mt-3">
+          <MarketingTiming createdTime={item.createdTime} updatedAt={item.updatedAt} />
+        </div>
+        <dl className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
           <div>
             <dt className="sr-only">Location</dt>
             <dd>{item.location || "No location"}</dd>

@@ -7,6 +7,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/button";
 import { draftPayload, MarketingFields, toDraft, type MarketingDraft } from "@/components/marketing-form";
 import { MarketingStatusBadge } from "@/components/marketing-status-badge";
+import { MarketingTiming } from "@/components/marketing-timing";
 import { Shell } from "@/components/shell";
 import { ApiError, api } from "@/lib/api-client";
 import { formatDateTime } from "@/lib/format";
@@ -201,7 +202,10 @@ export function MarketingDetail({ id }: { id: string }) {
                 {relationship.organization || "Unnamed organization"}
               </h1>
               <p className="mt-3 text-sm leading-6 text-navy">{contactLine(relationship.contactName, relationship.roleTitle)}</p>
-              <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+              <div className="mt-4">
+                <MarketingTiming createdTime={relationship.createdTime} updatedAt={relationship.updatedAt} exact />
+              </div>
+              <dl className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
                 <div>
                   <dt className="sr-only">Location</dt>
                   <dd>{relationship.location || "No location"}</dd>

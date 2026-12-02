@@ -98,7 +98,7 @@ To plug this into Loyalist Homes OS or an SSO provider, replace the login route 
 
 ## Marketing relationships
 
-`/marketing` is a separate book for partners, suppliers, media, and community contacts. It does not change lead counts, unread alerts, or sales reports. The list can be filtered by status and relationship type, and searched by organization, contact name, location, and summary.
+`/marketing` is a separate book for partners, suppliers, media, and community contacts. It does not change lead counts, unread alerts, or sales reports. The list can be filtered by status and relationship type, and searched by organization, contact name, location, and summary. Each relationship shows when it was created (`record.createdTime`) and last updated. Last updated is the Airtable formula `Last Updated At` (`LAST_MODIFIED_TIME()`), then Last Contacted At, then the created time. That formula is read-only and is never written.
 
 Adding a relationship writes only to Marketing Relationships. An optional initial note is prepended to Notes Log with an America/Toronto stamp and sets Last Contacted At. On a relationship, Add note does the same thing and leaves the other fields alone. Phone, email, and website open `tel:`, `mailto:`, and the link when those fields are filled in. Delete asks for confirmation, then removes that one record.
 

@@ -13,8 +13,9 @@ function at(daysAgo: number, hours: number, minutes: number): string {
 function blank(
   partial: Partial<MarketingRelationship> & Pick<MarketingRelationship, "id" | "organization">,
 ): MarketingRelationship {
+  const createdTime = partial.createdTime ?? new Date().toISOString();
+  const updatedAt = partial.updatedAt ?? partial.lastContactedAt ?? createdTime;
   return {
-    createdTime: partial.createdTime ?? new Date().toISOString(),
     contactName: "",
     roleTitle: "",
     relationshipType: "",
@@ -28,6 +29,8 @@ function blank(
     summary: "",
     notesLog: "",
     ...partial,
+    createdTime,
+    updatedAt,
   };
 }
 
@@ -46,6 +49,7 @@ function seed(): MarketingRelationship[] {
       location: "Kingston, ON",
       nextFollowUp: shiftTorontoDate(-3),
       lastContactedAt: at(21, 10, 15),
+      updatedAt: at(4, 11, 30),
       summary: "Annual home show booth and member referrals for garages and custom homes.",
       notesLog: prependNote(
         prependNote("", "Agreed to share the spring home show floor plan.", new Date(at(40, 14, 0))),
@@ -67,6 +71,7 @@ function seed(): MarketingRelationship[] {
       location: "Bath, ON",
       nextFollowUp: shiftTorontoDate(0),
       lastContactedAt: at(6, 15, 40),
+      updatedAt: at(0, 8, 15),
       summary: "Possible preferred pricing on lumber packages for Loyalist jobs.",
       notesLog: prependNote("", "Sent the package list and asked for a contractor rate.", new Date(at(6, 15, 40))),
       createdTime: at(12, 9, 0),
@@ -83,6 +88,7 @@ function seed(): MarketingRelationship[] {
       location: "Napanee, ON",
       nextFollowUp: shiftTorontoDate(4),
       lastContactedAt: at(2, 11, 5),
+      updatedAt: at(2, 11, 5),
       summary: "Spring insert and a sponsored article on custom garages.",
       notesLog: prependNote("", "Emailed the media kit request.", new Date(at(2, 11, 5))),
       createdTime: at(2, 11, 5),
@@ -100,6 +106,7 @@ function seed(): MarketingRelationship[] {
       nextFollowUp: shiftTorontoDate(12),
       summary: "Introduced by a past client. Has not been contacted yet.",
       createdTime: at(1, 8, 30),
+      updatedAt: at(1, 8, 30),
     }),
     blank({
       id: "recMktPartner0005",
@@ -112,6 +119,7 @@ function seed(): MarketingRelationship[] {
       summary: "Saturday booth idea is paused until the summer schedule is posted.",
       notesLog: prependNote("", "They asked us to check back when the summer dates are up.", new Date(at(30, 9, 20))),
       lastContactedAt: at(30, 9, 20),
+      updatedAt: at(14, 13, 45),
       createdTime: at(30, 9, 20),
     }),
   ];
@@ -165,6 +173,7 @@ export function demoCreateMarketing(input: MarketingCreate, now = new Date()): M
       {
         id: nextId(now),
         createdTime: now.toISOString(),
+        updatedAt: now.toISOString(),
         organization: input.organization,
         contactName: "",
         roleTitle: "",
@@ -183,6 +192,7 @@ export function demoCreateMarketing(input: MarketingCreate, now = new Date()): M
     ),
     notesLog: note ? prependNote("", note, now) : "",
     lastContactedAt: note ? now.toISOString() : null,
+    updatedAt: now.toISOString(),
   };
   state = [created, ...state];
   return { ...created };
@@ -190,7 +200,7 @@ export function demoCreateMarketing(input: MarketingCreate, now = new Date()): M
 
 export function demoUpdateMarketing(id: string, input: MarketingWrite): MarketingRelationship {
   const index = indexOf(id);
-  state[index] = applyWrite(state[index], input);
+  state[index] = { ...applyWrite(state[index], input), updatedAt: new Date().toISOString() };
   return { ...state[index] };
 }
 
@@ -201,6 +211,7 @@ export function demoAddMarketingNote(id: string, text: string, now = new Date())
     ...current,
     notesLog: prependNote(current.notesLog, text, now),
     lastContactedAt: now.toISOString(),
+    updatedAt: now.toISOString(),
   };
   return { ...state[index] };
 }
