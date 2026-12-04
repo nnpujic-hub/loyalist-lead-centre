@@ -28,6 +28,7 @@ function blank(
     lastContactedAt: null,
     summary: "",
     notesLog: "",
+    mediaOptionsReport: "",
     ...partial,
     createdTime,
     updatedAt,
@@ -92,6 +93,8 @@ function seed(): MarketingRelationship[] {
       summary: "Spring insert and a sponsored article on custom garages.",
       notesLog: prependNote("", "Emailed the media kit request.", new Date(at(2, 11, 5))),
       createdTime: at(2, 11, 5),
+      mediaOptionsReport:
+        "https://cursor.com/canvas/store-02b14b4a-e19b-42e6-988a-2035c04e2865/26c180c1-58c4-4d88-b389-d79e7f48f558",
     }),
     blank({
       id: "recMktPartner0004",
@@ -187,6 +190,7 @@ export function demoCreateMarketing(input: MarketingCreate, now = new Date()): M
         lastContactedAt: null,
         summary: "",
         notesLog: "",
+        mediaOptionsReport: "",
       },
       input,
     ),

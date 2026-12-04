@@ -4,6 +4,9 @@ import type { MarketingRelationship } from "@/lib/marketing-types";
 /** Read-only formula on Marketing Relationships: `LAST_MODIFIED_TIME()` (`fld7AdeN2b2kZcYcC`). */
 export const LAST_UPDATED_FIELD = "Last Updated At";
 
+/** Read-only URL field on Marketing Relationships (`fldfm0bEDJfDm2wRA`). Never included in writes. */
+export const MEDIA_OPTIONS_REPORT_FIELD = "Media Options Report";
+
 export function resolveUpdatedAt(input: {
   lastUpdatedAt?: string | null;
   lastContactedAt?: string | null;
@@ -62,6 +65,7 @@ export function mapMarketingRecord(record: AirtableRecord): MarketingRelationshi
     lastContactedAt: lastContacted || null,
     summary: asString(fields.Summary),
     notesLog: asString(fields["Notes Log"]),
+    mediaOptionsReport: asString(fields[MEDIA_OPTIONS_REPORT_FIELD]).trim(),
   };
 }
 

@@ -5,7 +5,7 @@ import { META_LEADS_TABLE_ID, resolveMarketingTableId, SALES_LEADS_TABLE_ID } fr
 import { parseMarketingCreate, parseMarketingNote, parseMarketingUpdate } from "@/lib/marketing-input";
 import { parseNotesLog, prependNote } from "@/lib/marketing-notes";
 import { mapMarketingRecord, toAirtableFields } from "@/lib/marketing-record";
-import { compareRelationships, followUpState, matchesMarketingQuery, recordTiming } from "@/lib/marketing-view";
+import { compareRelationships, followUpState, matchesMarketingQuery, recordTiming, reportHref } from "@/lib/marketing-view";
 import type { MarketingRelationship } from "@/lib/marketing-types";
 
 const when = new Date("2026-11-20T01:55:00.000Z");
@@ -26,6 +26,7 @@ function relationship(partial: Partial<MarketingRelationship> & Pick<MarketingRe
     lastContactedAt: null,
     summary: "",
     notesLog: "",
+    mediaOptionsReport: "",
     ...partial,
   };
 }
@@ -144,4 +145,19 @@ test("follow-ups due today sort ahead of later names", () => {
   );
   assert.equal(matchesMarketingQuery(overdue, "zulu"), true);
   assert.equal(matchesMarketingQuery(overdue, "alpha"), false);
+});
+
+test("media options report maps from Airtable, is never written back, and only renders http(s) links", () => {
+  const withReport = mapMarketingRecord({
+    id: "recMktPartner0004",
+    fields: { Organization: "Better Farming", "Media Options Report": "  https://example.com/report  " },
+  });
+  assert.equal(withReport.mediaOptionsReport, "https://example.com/report");
+  assert.equal(mapMarketingRecord({ id: "recMktPartner0005", fields: {} }).mediaOptionsReport, "");
+  const fields = toAirtableFields(parseMarketingUpdate({ organization: "Better Farming" }), "update", null);
+  assert.equal("Media Options Report" in fields, false);
+  assert.equal(reportHref("https://example.com/report"), "https://example.com/report");
+  assert.equal(reportHref("example.com/report"), "https://example.com/report");
+  assert.equal(reportHref("javascript:alert(1)"), "");
+  assert.equal(reportHref(""), "");
 });

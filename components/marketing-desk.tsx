@@ -12,7 +12,15 @@ import { Shell } from "@/components/shell";
 import { ApiError, api } from "@/lib/api-client";
 import { formatDateTime } from "@/lib/format";
 import { RELATIONSHIP_STATUSES, RELATIONSHIP_TYPES, type MarketingListResponse, type MarketingRelationship, type MarketingResponse } from "@/lib/marketing-types";
-import { contactLine, contactedLabel, followUpLabel, followUpState, matchesMarketingQuery } from "@/lib/marketing-view";
+import {
+  MEDIA_OPTIONS_REPORT,
+  contactLine,
+  contactedLabel,
+  followUpLabel,
+  followUpState,
+  matchesMarketingQuery,
+  reportHref,
+} from "@/lib/marketing-view";
 
 const STATUS_FILTERS = [
   { id: "", label: "All" },
@@ -148,6 +156,8 @@ export function MarketingDesk() {
             </Button>
           </div>
         </div>
+
+        <MediaOptionsBanner />
 
         {data?.demo ? (
           <p className="rounded-2xl border border-line bg-white px-4 py-3 text-sm leading-6 text-navy">
@@ -299,13 +309,41 @@ export function MarketingDesk() {
   );
 }
 
-function RelationshipCard({ item }: { item: MarketingRelationship }) {
+function MediaOptionsBanner() {
   return (
-    <li>
-      <Link
-        href={`/marketing/${item.id}`}
-        className="block rounded-2xl border border-line bg-white p-4 shadow-sm transition hover:border-navy"
-      >
+    <a
+      href={MEDIA_OPTIONS_REPORT.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex flex-col gap-3 rounded-2xl border-l-4 border-accent bg-ink p-4 text-white shadow-sm transition hover:bg-ink/90 sm:flex-row sm:items-center sm:justify-between sm:p-5"
+    >
+      <span>
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">
+          Media planning report
+        </span>
+        <span className="mt-1 block font-display text-2xl uppercase leading-tight tracking-wide sm:text-3xl">
+          {MEDIA_OPTIONS_REPORT.title}
+        </span>
+        <span className="mt-1 block text-sm leading-6 text-white/80">
+          Reach, rates, and the 2027 schedule for each outlet, in one place.
+        </span>
+      </span>
+      <span className="inline-flex min-h-11 shrink-0 items-center justify-center self-start rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white group-hover:bg-accent-dark sm:self-center">
+        Open report
+        <span className="sr-only"> (opens in a new tab)</span>
+        <span aria-hidden="true" className="ml-2">
+          ↗
+        </span>
+      </span>
+    </a>
+  );
+}
+
+function RelationshipCard({ item }: { item: MarketingRelationship }) {
+  const report = reportHref(item.mediaOptionsReport);
+  return (
+    <li className="rounded-2xl border border-line bg-white shadow-sm transition hover:border-navy">
+      <Link href={`/marketing/${item.id}`} className={`block rounded-2xl p-4 ${report ? "pb-2" : ""}`}>
         <div className="flex flex-wrap items-center gap-2">
           <MarketingStatusBadge status={item.status} />
           {item.relationshipType ? (
@@ -334,6 +372,22 @@ function RelationshipCard({ item }: { item: MarketingRelationship }) {
           </div>
         </dl>
       </Link>
+      {report ? (
+        <div className="px-4 pb-4">
+          <a
+            href={report}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:text-accent-dark hover:underline"
+          >
+            Media options report
+            <span className="sr-only"> for {item.organization || "this organization"} (opens in a new tab)</span>
+            <span aria-hidden="true" className="ml-1">
+              ↗
+            </span>
+          </a>
+        </div>
+      ) : null}
     </li>
   );
 }
