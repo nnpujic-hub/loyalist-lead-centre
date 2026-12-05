@@ -49,6 +49,11 @@ export type MarketingRelationship = {
   lastContactedAt: string | null;
   summary: string;
   notesLog: string;
+  /**
+   * Airtable URL field `Media Options Report` (`fldfm0bEDJfDm2wRA`). Read only:
+   * the app shows it as a link and never writes it back.
+   */
+  mediaOptionsReport: string;
 };
 
 export type MarketingListResponse = {
