@@ -52,6 +52,21 @@ export function websiteHref(website: string): string {
   return `https://${trimmed}`;
 }
 
+/** RBS 2027 media options report, linked from the top of the Marketing Relationships tab. */
+export const MEDIA_OPTIONS_REPORT = {
+  title: "RBS 2027 Media Options: Reach, Pricing & Schedule",
+  href: "https://cursor.com/canvas/store-02b14b4a-e19b-42e6-988a-2035c04e2865/26c180c1-58c4-4d88-b389-d79e7f48f558",
+} as const;
+
+/** Only http(s) links from the Media Options Report field are rendered. */
+export function reportHref(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) return "";
+  return `https://${trimmed}`;
+}
+
 export function formatTorontoDay(value: string | null | undefined): string {
   if (!value) return "Unknown";
   const date = new Date(value);

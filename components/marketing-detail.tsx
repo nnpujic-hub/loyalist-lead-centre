@@ -13,7 +13,7 @@ import { ApiError, api } from "@/lib/api-client";
 import { formatDateTime } from "@/lib/format";
 import { parseNotesLog } from "@/lib/marketing-notes";
 import type { MarketingRelationship, MarketingResponse } from "@/lib/marketing-types";
-import { contactLine, contactedLabel, emailHref, followUpLabel, followUpState, phoneHref, websiteHref } from "@/lib/marketing-view";
+import { contactLine, contactedLabel, emailHref, followUpLabel, followUpState, phoneHref, reportHref, websiteHref } from "@/lib/marketing-view";
 
 const actionClass = {
   primary: "bg-accent text-white hover:bg-accent-dark",
@@ -161,6 +161,7 @@ export function MarketingDetail({ id }: { id: string }) {
   const callHref = relationship ? phoneHref(relationship.phone) : "";
   const mailHref = relationship ? emailHref(relationship.email) : "";
   const siteHref = relationship ? websiteHref(relationship.website) : "";
+  const mediaReportHref = relationship ? reportHref(relationship.mediaOptionsReport) : "";
   const followUp = followUpState(relationship?.nextFollowUp);
 
   return (
@@ -219,7 +220,7 @@ export function MarketingDetail({ id }: { id: string }) {
                   <dd>{contactedLabel(relationship.lastContactedAt, relationship.createdTime)}</dd>
                 </div>
               </dl>
-              {callHref || mailHref || siteHref ? (
+              {callHref || mailHref || siteHref || mediaReportHref ? (
                 <div className="mt-4 flex flex-wrap gap-2">
                   {callHref ? (
                     <ActionLink href={callHref} variant="primary">
@@ -234,6 +235,11 @@ export function MarketingDetail({ id }: { id: string }) {
                   {siteHref ? (
                     <ActionLink href={siteHref} variant="ghost" external>
                       Website
+                    </ActionLink>
+                  ) : null}
+                  {mediaReportHref ? (
+                    <ActionLink href={mediaReportHref} variant="ghost" external>
+                      Media options report
                     </ActionLink>
                   ) : null}
                 </div>
