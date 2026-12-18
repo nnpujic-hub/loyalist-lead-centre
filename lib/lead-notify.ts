@@ -471,6 +471,25 @@ export async function notifyOne(
   return finishMark(lead.id, iso, sentClaim, deps, true);
 }
 
+/** Emails the new lead after a successful create. A notify failure is logged and the original response is returned. */
+export async function afterLeadCreated(response: Response, notify: (id: string) => Promise<void>): Promise<Response> {
+  if (!response.ok) return response;
+  let id = "";
+  try {
+    const body: unknown = await response.clone().json();
+    if (isRecord(body) && typeof body.id === "string") id = body.id.trim();
+  } catch {
+    return response;
+  }
+  if (!isRecordId(id)) return response;
+  try {
+    await notify(id);
+  } catch (error) {
+    console.error(`[new-lead-notify] Created lead ${id} was not emailed. ${errorText(error)}`);
+  }
+  return response;
+}
+
 function responseStatus(results: NotifyResult[]): number {
   if (results.some((item) => item.reason === "send-failed" || item.reason === "claim-failed" || item.reason === "lookup-failed")) {
     return 502;

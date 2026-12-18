@@ -67,6 +67,7 @@ Phone:
 | `TEAM_PASSWORD` | Server only | Shared sales-team password |
 | `SESSION_SECRET` | Server only | Signs the `lh_session` httpOnly cookie |
 | `DEMO_MODE` | Server only | `true` uses sample leads and never calls Airtable |
+| `JOTFORM_WEBHOOK_SECRET` | Server only | Shared secret for `POST /api/webhooks/jotform` |
 | `NEW_LEAD_NOTIFY_EMAILS` | Server only | Who gets a new-lead email. Defaults to `bob@ruralbuildingsolutions.ca`. Comma-separate addresses to add people. |
 | `CRON_SECRET` | Server only | Shared secret for the cron poller and `POST /api/webhooks/new-lead-notify` |
 | `RESEND_API_KEY` | Server only | Resend API key. Used when set, ahead of Gmail. |
@@ -78,11 +79,11 @@ Phone:
 | `LEAD_CENTRE_URL` | Server only | Optional. Link in the email. Defaults to `https://loyalist-lead-centre.vercel.app`. |
 | `LEAD_NOTIFY_DISABLE` | Server only | Optional. `true` logs and does not send. |
 
-Do not put the token, password, session secret, cron secret, or email credentials in `NEXT_PUBLIC_` variables. The browser talks only to the Next.js API routes.
+Do not put the token, password, session secret, cron secret, JotForm secret, or email credentials in `NEXT_PUBLIC_` variables. The browser talks only to the Next.js API routes.
 
 ## New lead email
 
-Bob Taylor (`bob@ruralbuildingsolutions.ca`) gets an email when a lead lands in Leads. Lead Centre does not create those rows. Meta Instant Form leads arrive in META Leads through Zapier, and Airtable automation `wflEQPNlIXim0LRoc` copies a new row into Leads. There is no lead-creation API route in this app.
+Bob Taylor (`bob@ruralbuildingsolutions.ca`) gets an email when a lead lands in Leads. Meta Instant Form leads arrive in META Leads through Zapier, and Airtable automation `wflEQPNlIXim0LRoc` copies a new row into Leads. JotForm quote submissions are created by `POST /api/webhooks/jotform`, which emails Bob after the row is saved. A mail failure is logged and does not fail the quote save.
 
 Two paths send the same email, and both refuse to send it twice for one record:
 
@@ -118,6 +119,76 @@ if (!response.ok) {
 ```
 
 A failed script does not remove the Leads row. The cron poller will try again while the row is still inside the window and `Notification Sent At` is empty.
+
+## RBS quote form webhook
+
+`POST /api/webhooks/jotform` files Rural Building Solutions quote submissions from JotForm form `250565325609055` (embedded on `https://ruralbuildingsolutions.ca/request-a-quote-1`) onto the Leads table. It does not read or write META Leads.
+
+JotForm sends `multipart/form-data` with `rawRequest` as a JSON string. The route also accepts `application/json` and `application/x-www-form-urlencoded`. The shared secret is checked with a hash comparison against `?token=` or the `x-webhook-secret` header. A missing or wrong secret returns 401. `proxy.ts` leaves this path unsigned-in so JotForm can post without a session cookie. Demo mode refuses the webhook and does not call Airtable.
+
+Google Ads account `384-128-6686` lands people on the quote page with `utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&utm_adgroup={adgroupid}&utm_term={keyword}` plus `gclid`. When `utm_source` is `google` or `gclid` is present, the lead is `Source` and `Platform` `Google Ads`. Campaign `23669008507` is stored as `RBS Search`, `23100317251` as `RBS Ontario`, and any other campaign id is stored as sent. The keyword goes in `Ad Name` (`Google Search` when the keyword is empty) and the ad group id goes in `Ad Set Name`. Every other quote is `Source` and `Platform` `Website`. The create always sends `typecast: true`, so Airtable can add `Google Ads` to the Source select the first time it arrives. `Lead Status` is `Unread`. The Leads table has no Company column, so the brand is the form name (`RBS Website Quote Form` when JotForm does not send a title).
+
+Webhook URL:
+
+```text
+https://<lead-centre-host>/api/webhooks/jotform?token=<JOTFORM_WEBHOOK_SECRET>
+```
+
+### JotForm hidden fields
+
+In the form builder for `250565325609055`, add six Short Text elements. For each one, open Properties → Advanced, turn on **Hide field**, then set Field Details → Unique Name to exactly:
+
+- `utm_source`
+- `utm_medium`
+- `utm_campaign`
+- `utm_adgroup`
+- `utm_term`
+- `gclid`
+
+JotForm prefills a hidden field when that unique name is a query parameter on the form iframe URL.
+
+Settings → Integrations → Webhooks → add the URL above. JotForm has no custom-header field, so the secret stays in `?token=`.
+
+### GoDaddy iframe
+
+The quote page is a GoDaddy Website Builder HTML block. GoDaddy puts that HTML in a `srcdoc` iframe, and the block currently embeds `JotFormIFrame-250565325609055` plus `jotformEmbedHandler`. The handler copies the query string from its own window. Inside `srcdoc` that window is `about:srcdoc`, so the `utm_*` values and `gclid` on `https://ruralbuildingsolutions.ca/request-a-quote-1` never reach the form.
+
+Edit the HTML block and keep the same iframe id. Copy the top window’s query string onto the JotForm iframe `src` before `jotformEmbedHandler` runs. The handler then keeps those parameters and adds `isIframeEmbed` and `parentURL`.
+
+```html
+<iframe
+  id="JotFormIFrame-250565325609055"
+  title="Request a Quote"
+  allowtransparency="true"
+  allow="geolocation; microphone; camera; fullscreen"
+  src="https://form.jotform.com/250565325609055"
+  frameborder="0"
+  style="min-width:100%;max-width:100%;height:539px;border:none;"
+  scrolling="no"
+></iframe>
+<script src="https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js"></script>
+<script>
+(function () {
+  var iframe = document.getElementById("JotFormIFrame-250565325609055");
+  if (!iframe) return;
+  var search = "";
+  try { search = window.top.location.search || ""; }
+  catch (e) { search = window.location.search || ""; }
+  if (search.length > 1) {
+    var src = iframe.getAttribute("src") || "";
+    var base = src.split("?")[0];
+    var existing = src.indexOf("?") === -1 ? "" : src.slice(src.indexOf("?") + 1);
+    var incoming = search.replace(/^\?/, "");
+    iframe.src = base + "?" + (existing ? existing + "&" + incoming : incoming);
+  }
+  if (window.jotformEmbedHandler) {
+    window.jotformEmbedHandler("iframe[id='JotFormIFrame-250565325609055']", "https://form.jotform.com/");
+  }
+})();
+</script>
+```
+
+Publish the GoDaddy page after replacing the block. A visit to `https://ruralbuildingsolutions.ca/request-a-quote-1?utm_source=google&utm_medium=cpc&utm_campaign=23669008507&utm_adgroup=TEST&utm_term=pole%20barn&gclid=test` should show those parameters on the JotForm iframe `src`. Do not submit the form while checking, or a real Leads row will be created.
 
 ## Local live data
 

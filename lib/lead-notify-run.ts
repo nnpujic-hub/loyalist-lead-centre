@@ -1,8 +1,7 @@
 import "server-only";
 
 import { claimNotifyLead, getNotifyLead, listNotifyLeads, markNotifyLead, releaseNotifyLead } from "@/lib/airtable";
-import type { NotifyDeps } from "@/lib/lead-notify";
-import { unnotifiedLeadsFormula } from "@/lib/lead-notify";
+import { handleNewLeadNotify, unnotifiedLeadsFormula, type NotifyDeps } from "@/lib/lead-notify";
 import { deliverLeadEmail } from "@/lib/lead-notify-mail";
 
 export function liveNotifyDeps(): NotifyDeps {
@@ -20,4 +19,27 @@ export function liveNotifyDeps(): NotifyDeps {
     logError: (message) => console.error(message),
     logInfo: (message) => console.info(message),
   };
+}
+
+/** Notifies Bob about a lead this app just created. Never throws, so lead creation can still succeed. */
+export async function notifyCreatedLead(recordId: string): Promise<void> {
+  try {
+    const request = new Request("https://loyalist-lead-centre.vercel.app/api/webhooks/new-lead-notify", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${process.env.CRON_SECRET ?? ""}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ recordId }),
+    });
+    const response = await handleNewLeadNotify(request, liveNotifyDeps());
+    if (!response.ok) {
+      const text = await response.text();
+      console.error(`[new-lead-notify] Created lead ${recordId} was not emailed (${response.status}). ${text.slice(0, 300)}`);
+    }
+  } catch (error) {
+    console.error(
+      `[new-lead-notify] Created lead ${recordId} was not emailed. ${error instanceof Error ? error.message : "Unknown error"}`,
+    );
+  }
 }

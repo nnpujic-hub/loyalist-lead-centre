@@ -3,6 +3,7 @@ import test from "node:test";
 
 import { isPublicPath } from "@/lib/public-paths";
 import {
+  afterLeadCreated,
   DEFAULT_LEAD_CENTRE_URL,
   DEFAULT_NOTIFY_EMAIL,
   DEFAULT_NOTIFY_SINCE,
@@ -262,6 +263,7 @@ test("notify secret comparison and the public webhook path", () => {
   const custom = request("POST", "test-secret-value", { recordId: "recNotifyLead0001" }, "custom");
   assert.equal(authorizeNotifyRequest(custom, "test-secret-value"), true);
   assert.equal(isPublicPath("/api/webhooks/new-lead-notify"), true);
+  assert.equal(isPublicPath("/api/webhooks/jotform"), true);
   assert.equal(isPublicPath("/api/webhooks/new-lead-notify/extra"), false);
   assert.equal(isPublicPath("/api/leads"), false);
   assert.equal(isPublicPath("/login"), true);
@@ -434,8 +436,42 @@ test("a failed stamp is retried without sending a second email", async () => {
   assert.equal(box.sent.length, 1);
 });
 
+test("a created lead is emailed without failing the create response", async () => {
+  const saved = Response.json({ id: "recNotifyLead0001" }, { status: 200 });
+  let notified = "";
+  const response = await afterLeadCreated(saved, async (id) => {
+    notified = id;
+  });
+  const body = (await response.json()) as { id?: string };
+  assert.equal(response.status, 200);
+  assert.equal(body.id, "recNotifyLead0001");
+  assert.equal(notified, "recNotifyLead0001");
+
+  const failedSave = Response.json({ id: "recNotifyLead0001" }, { status: 200 });
+  let calls = 0;
+  const stillOk = await afterLeadCreated(failedSave, async () => {
+    calls += 1;
+    throw new Error("smtp down");
+  });
+  assert.equal(stillOk.status, 200);
+  assert.equal(((await stillOk.json()) as { id?: string }).id, "recNotifyLead0001");
+  assert.equal(calls, 1);
+
+  let skipped = 0;
+  await afterLeadCreated(Response.json({ ignored: true }, { status: 200 }), async () => {
+    skipped += 1;
+  });
+  await afterLeadCreated(Response.json({ error: "nope" }, { status: 502 }), async () => {
+    skipped += 1;
+  });
+  assert.equal(skipped, 0);
+});
+
 test("email transport never sends during tests", async () => {
+  const mutableEnv = process.env as Record<string, string | undefined>;
+  const previousNodeEnv = mutableEnv.NODE_ENV;
   const previousDisable = process.env.LEAD_NOTIFY_DISABLE;
+  mutableEnv.NODE_ENV = "test";
   let fetched = false;
   const message: LeadEmail = {
     to: ["notify-test@example.com"],
@@ -495,6 +531,8 @@ test("email transport never sends during tests", async () => {
 
   if (previousDisable === undefined) delete process.env.LEAD_NOTIFY_DISABLE;
   else process.env.LEAD_NOTIFY_DISABLE = previousDisable;
+  if (previousNodeEnv === undefined) delete mutableEnv.NODE_ENV;
+  else mutableEnv.NODE_ENV = previousNodeEnv;
 });
 
 test("a stale claim is taken over and a list failure does not send", async () => {
