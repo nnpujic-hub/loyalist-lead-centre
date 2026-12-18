@@ -51,7 +51,7 @@ Phone:
    - `data.records:read`
    - `data.records:write`
    - `schema.bases:read`
-4. Under Access, add **only** the Lead Pipeline base (`app6E9VKmqQAaAu4j`). Airtable grants a token to a whole base, not one table. Sales routes still refuse every table except Leads. Marketing routes refuse every table except Marketing Relationships. Neither path reads or writes META Leads.
+4. Under Access, add **only** the Lead Pipeline base (`app6E9VKmqQAaAu4j`). Airtable grants a token to a whole base, not one table. Sales routes still refuse every table except Leads. Marketing routes refuse every table except Marketing Relationships. Advertising routes refuse Leads, META Leads, and Marketing Relationships, and only call the Advertising table.
 5. Create the token and copy it once. It is the `AIRTABLE_TOKEN` value.
 
 `schema.bases:read` is what lets the app load single-select options (and see which fields exist) from `GET /v0/meta/bases/{baseId}/tables`. Missing fields are skipped instead of breaking the page. `Assigned To` is an Airtable collaborator field, so the assign list is people already present on Leads, not a hardcoded roster.
@@ -64,6 +64,7 @@ Phone:
 | `AIRTABLE_BASE_ID` | Server only | `app6E9VKmqQAaAu4j` |
 | `LEADS_TABLE_ID` | Server only | `tbl8sXU8IpSP5fGHt` |
 | `AIRTABLE_MARKETING_TABLE_ID` | Server only | Optional. Marketing Relationships table. Defaults to `tblAXIk5T4wOIWLho` |
+| `AIRTABLE_ADVERTISING_TABLE_ID` | Server only | Optional. Advertising table id or name. Defaults to the table name `Advertising` |
 | `TEAM_PASSWORD` | Server only | Shared sales-team password |
 | `SESSION_SECRET` | Server only | Signs the `lh_session` httpOnly cookie |
 | `DEMO_MODE` | Server only | `true` uses sample leads and never calls Airtable |
@@ -174,6 +175,36 @@ To plug this into Loyalist Homes OS or an SSO provider, replace the login route 
 Adding a relationship writes only to Marketing Relationships. An optional initial note is prepended to Notes Log with an America/Toronto stamp and sets Last Contacted At. On a relationship, Add note does the same thing and leaves the other fields alone. Phone, email, and website open `tel:`, `mailto:`, and the link when those fields are filled in. Delete asks for confirmation, then removes that one record.
 
 `DEMO_MODE=true` uses sample relationships and does not call Airtable.
+
+## Advertising
+
+`/advertising` is the running log of Rural Building Solutions ad spend from November 2026 forward, across Meta, Google Ads, print, and partner placements. It does not read or write Leads or META Leads.
+
+The default view and the KPI totals start on November 1, 2026. Campaigns that ended before that date stay behind **Show pre-Nov 2026 archive**. A flight that runs through November, such as the Aug 24–Nov 16 Meta campaign, stays in the log at its verified total, and the summary counts only the days on or after November 1.
+
+The monthly view is the default. Weekly groups start on Monday. Multi-month plans use the schedule already written in the source notes (peak months, issues, and flights) instead of smearing the total across every month between the start and end dates. The calculation is on the page under **How these totals are calculated**.
+
+Adding, editing, or deleting an ad writes only to the Airtable Advertising table (`AIRTABLE_ADVERTISING_TABLE_ID`, or a table named `Advertising` when that variable is empty). If the table is missing, empty, or Airtable cannot be reached, the page still loads the verified entries in `data/rbs-advertising-log.json` and shows a notice. Saves wait until the table exists. `DEMO_MODE=true` uses that same verified log and keeps edits in the server session.
+
+Create the table in the Lead Pipeline base with these fields:
+
+| Field | Airtable type |
+| --- | --- |
+| Name | Single line text |
+| Platform | Single select: Meta, Google Ads, Print, Partner |
+| Channel Detail | Long text |
+| Status | Single select: Active, Planned, Completed, Paused |
+| Start Date | Date |
+| End Date | Date |
+| Date Label | Single line text |
+| Cost CAD | Currency or number (CAD, pre-tax; leave empty when unknown) |
+| Cost Notes | Long text |
+| Source | Long text |
+| Notes | Long text |
+| Seed Id | Single line text (set only when overriding a verified row) |
+| Deleted | Checkbox (used to hide a verified row) |
+
+Leave the table empty to keep showing the verified log. To replace one verified row, add a record with its Seed Id (the id in the JSON file). A new ad Nick logs does not need a Seed Id.
 
 ## Reports
 

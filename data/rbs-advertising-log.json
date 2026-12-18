@@ -1,0 +1,350 @@
+{
+  "generatedAt": "2026-12-17",
+  "currency": "CAD",
+  "taxBasis": "Pre-tax CAD (HST extra unless noted)",
+  "client": "Rural Building Solutions (RBS)",
+  "airtableStatus": {
+    "baseId": "app6E9VKmqQAaAu4j",
+    "baseName": "Lead Pipeline",
+    "existingTables": [
+      {
+        "id": "tbl8sXU8IpSP5fGHt",
+        "name": "Leads"
+      },
+      {
+        "id": "tblMGnUG41Di1ptCC",
+        "name": "META Leads"
+      },
+      {
+        "id": "tblAXIk5T4wOIWLho",
+        "name": "Marketing Relationships"
+      }
+    ],
+    "hasAdvertisingTable": false,
+    "recommendation": "No dedicated Advertising / Ad Spend table exists in Lead Pipeline yet. Either add an 'Advertising' table to Airtable Lead Pipeline (fields: Name, Platform, Channel Detail, Status, Start Date, End Date, Date Label, Cost CAD, Cost Notes, Source, Notes) or seed this verified JSON in the Lead Centre Advertising tab with Airtable backing once the table is created."
+  },
+  "summary": {
+    "spentToDateCad": 5851.63,
+    "activeCampaignsCad": 900,
+    "planned2027AdSpendLowCad": 58484.8,
+    "planned2027AdSpendHighCad": 63484.8,
+    "activeAndPlannedLowCad": 59384.8,
+    "activeAndPlannedHighCad": 64384.8,
+    "byPlatform": {
+      "Meta": {
+        "spentToDateCad": 2900,
+        "activeAndPlannedCad": 6900,
+        "totalCad": 9800,
+        "entryCount": 5
+      },
+      "Google Ads": {
+        "spentToDateCad": 2951.63,
+        "activeAndPlannedCad": 5400,
+        "totalCad": 8351.63,
+        "entryCount": 4
+      },
+      "Print": {
+        "spentToDateCad": 0,
+        "activeAndPlannedCad": 21184.8,
+        "totalCad": 21184.8,
+        "entryCount": 5
+      },
+      "Partner": {
+        "spentToDateCad": 0,
+        "activeAndPlannedCad": 25900,
+        "totalCad": 25900,
+        "entryCount": 4
+      }
+    },
+    "reconciliationNotes": [
+      "Spent to date ($5,851.63 CAD) excludes Q4 2026 SouthEastern Ontario Leads (Big Dairy Barns) whose exact Meta spend has not yet been exported from Meta Ads Manager.",
+      "2027 Planned Ad Spend ($58,484.80–$63,484.80 CAD) reflects Option B from the RBS 2027 Marketing Budget deck adjusted for the Dec 17, 2026 Farmers Forum update (Eastern Farm Guide $1,029.00 dropped because layout closed; Jamie Bush checking on free editorial space).",
+      "Non-ad agency services excluded from ad spend totals: Marketing Services (The Phoenix Agency) = $30,000.00 gross / $15,000.00 CAD net after 50% Wright Structures rebate. Adding $15,000.00 net services brings Option B total to $73,484.80–$78,484.80 CAD (vs $74,513.80–$79,513.80 before dropping the $1,029 Farm Guide).",
+      "Active Meta campaign 'RBS Eastern Ontario Leads — 30-Day' ($900.00 CAD, Dec 18, 2026 – Jan 17, 2027) is tracked separately from the Option B Apr–Jun / Oct–Dec 2027 digital flights."
+    ]
+  },
+  "nonAdBudgetItems": [
+    {
+      "name": "Marketing Services — The Phoenix Agency (Net of 50% Wright Structures Rebate)",
+      "grossCad": 30000,
+      "rebateCad": -15000,
+      "netCad": 15000,
+      "schedule": "Jan–Dec 2027 ($2,500/mo gross; $3,750/quarter net)",
+      "source": "RBS 2027 Media Partners & Marketing Budget deck (Slide 14) + Package B Summary (1a2858dcb8ff015e)"
+    }
+  ],
+  "droppedOrDeclinedItems": [
+    {
+      "name": "Farmers Forum — Eastern Farm Guide Full-Page Ad",
+      "budgetedCad": 1029,
+      "reason": "Layout closed week of Dec 14–17, 2026; Jamie Bush confirmed unavailable on Dec 17, 2026 and offered to check on free editorial/article space.",
+      "source": "Farmers Forum emails 1a285a0134856cea & 1a285acc5c9ea29f (Dec 17, 2026)"
+    },
+    {
+      "name": "CFFO Bronze Sponsorship",
+      "budgetedCad": 1950,
+      "reason": "Included in Option C only; not part of selected Option B.",
+      "source": "RBS 2027 Deck (Slides 7, 10, 12)"
+    },
+    {
+      "name": "Grain Farmers of Ontario (Ontario Grain Farmer / March Classic)",
+      "budgetedCad": null,
+      "reason": "Evaluated in deck (Slide 4, $67.86 entry CPM); not selected in Option B.",
+      "source": "RBS 2027 Deck (Slide 4)"
+    }
+  ],
+  "entries": [
+    {
+      "id": "gads-rbs-ontario-pmax-2025-2026",
+      "name": "RBS Ontario (Performance Max)",
+      "platform": "Google Ads",
+      "channelDetail": "Google Performance Max (78.3% Display, 17.8% Discover, 1.1% Search) — Account 384-128-6686, Campaign 23100317251",
+      "status": "Paused",
+      "startDate": "2025-10-30",
+      "endDate": "2026-04-11",
+      "dateLabel": "Oct 30, 2025 – Apr 11, 2026 (160 active days)",
+      "costCad": 2697.14,
+      "costNotes": "Verified lifetime spend ($2,697.14 CAD) from Google Ads API. Budget was $20.15/day CAD. Account paused Apr 11, 2026 pending Advertiser Identity Verification; campaign kept paused.",
+      "source": "Google Ads API (Customer ID 384-128-6686, campaign 23100317251)",
+      "notes": "3,462,874 impressions, 36,654 clicks. Legacy conversions tracked page views only (no real lead tracking). Keep paused until real quote/call conversions flow from Search."
+    },
+    {
+      "id": "gads-rbs-search-hist-2026",
+      "name": "RBS Search (Historical Run)",
+      "platform": "Google Ads",
+      "channelDetail": "Google Search (legacy broad-match setup; 62.4% Search Partners, 33.6% Display, 4.0% Google Search) — Campaign 23669008507",
+      "status": "Completed",
+      "startDate": "2026-03-17",
+      "endDate": "2026-04-11",
+      "dateLabel": "Mar 17 – Apr 11, 2026 (26 active days)",
+      "costCad": 254.49,
+      "costNotes": "Verified lifetime spend ($254.49 CAD) from Google Ads API. Legacy budget was $10.00/day CAD before Dec 17, 2026 rebuild.",
+      "source": "Google Ads API (Customer ID 384-128-6686, campaign 23669008507)",
+      "notes": "12,783 impressions, 924 clicks. Paused Apr 11, 2026 pending Advertiser Identity Verification; rebuilt on Dec 17, 2026 for Eastern Ontario Search-only Calls & Leads."
+    },
+    {
+      "id": "meta-prior-campaign-2026",
+      "name": "Prior Meta Lead Campaign (2026)",
+      "platform": "Meta",
+      "channelDetail": "Facebook & Instagram Instant Lead Form — Ad Account Ads - RBS (983491463667251)",
+      "status": "Completed",
+      "startDate": null,
+      "endDate": null,
+      "dateLabel": "2026 (Prior to Aug–Nov 2026 New Leads campaign)",
+      "costCad": 1100,
+      "costNotes": "Verified historical spend ($1,100.00 CAD) from Meta Ads Manager audit archived Dec 17, 2026.",
+      "source": "/workspace/RBS Meta Campaign — Ready to Launch/01_BRAND_SUMMARY_AND_CAMPAIGN_PROPOSAL.md",
+      "notes": "Generated 65 leads at $16.92 CPL (rolling 3-month average $15–$16 CPL)."
+    },
+    {
+      "id": "meta-new-leads-campaign-2026",
+      "name": "New Leads campaign (Aug–Nov 2026)",
+      "platform": "Meta",
+      "channelDetail": "Facebook & Instagram Instant Form (FALL 2026 RBS LEAD FORM, Ad Set: RBS Aug 2026) — Account 983491463667251",
+      "status": "Completed",
+      "startDate": "2026-08-24",
+      "endDate": "2026-11-16",
+      "dateLabel": "Aug 24 – Nov 16, 2026",
+      "costCad": 1800,
+      "costNotes": "Verified $1,800.00 CAD total spend ($25/day Eastern ON) from Meta Ads Manager audit; 4 Meta billing receipts in Gmail (Aug 24 – Nov 13, 2026) confirm $940.24 CAD pre-tax ($1,062.44 incl. 13% HST) billed to Visa ····2142 / ad credit.",
+      "source": "/workspace/RBS Meta Campaign — Ready to Launch/01_BRAND_SUMMARY_AND_CAMPAIGN_PROPOSAL.md + Gmail Meta receipts (1a038b3bfffe751c, 1a064b19de2fe9ee, 1a103b558cd14063, 1a1e8f13bc073720) + Airtable Leads",
+      "notes": "34K reach, 162K impressions, 113 leads ($15.93 CPL). 5 late-run leads (Nov 14–16, 2026) logged in Airtable Lead Pipeline."
+    },
+    {
+      "id": "meta-q4-2026-southeastern-ontario",
+      "name": "Q4 2026 SouthEastern Ontario Leads (Big Dairy Barns)",
+      "platform": "Meta",
+      "channelDetail": "Facebook Instant Form (FALL 2026 RBS LEAD FORM, Ad Set: Big Dairy Barns, Ad: Dairy Barn) — Account 983491463667251",
+      "status": "Completed",
+      "startDate": "2026-11-17",
+      "endDate": "2026-11-23",
+      "dateLabel": "Nov 17 – Nov 23, 2026 (paused; 0 active ads by Dec 17)",
+      "costCad": null,
+      "costNotes": "Exact spend not yet exported from Meta Ads Manager and no separate billing receipt found in Gmail.",
+      "source": "/workspace/RBS Meta Campaign — Ready to Launch/01_BRAND_SUMMARY_AND_CAMPAIGN_PROPOSAL.md + Airtable META Leads / Leads",
+      "notes": "Launched Nov 17, 2026; generated 3 Facebook leads logged in Airtable between Nov 18 and Nov 23, 2026."
+    },
+    {
+      "id": "meta-eastern-ontario-30day-2026-2027",
+      "name": "RBS Eastern Ontario Leads — 30-Day",
+      "platform": "Meta",
+      "channelDetail": "Facebook & Instagram Instant Form (FALL 2026 RBS LEAD FORM) — 2 Ad Sets ($18/day Broader Eastern ON + $12/day Quinte & Ottawa Valley), 10 ads across 5 real RBS builds",
+      "status": "Active",
+      "startDate": "2026-12-18",
+      "endDate": "2027-01-17",
+      "dateLabel": "Dec 18, 2026 – Jan 17, 2027 (30 days)",
+      "costCad": 900,
+      "costNotes": "$30.00/day CAD × 30 days = $900.00 CAD planned/active budget ($18/day Broader Eastern Ontario + $12/day Quinte & Ottawa Valley).",
+      "source": "Launched Dec 17, 2026 per owner directive (Account 983491463667251)",
+      "notes": "Tagline: 'Strong. Reliable. Affordable.' + Free Consultation & 3D Design; headline 'Custom Canadian-Made Barns & Shops'. Excludes barndominiums; uses real RBS builds and official Nov 2026 RBS logo."
+    },
+    {
+      "id": "gads-rbs-search-relaunch-2027",
+      "name": "RBS Search — Calls & Quote Leads Relaunch",
+      "platform": "Google Ads",
+      "channelDetail": "Google Search Only (Eastern Ontario Presence-only, 7 hubs, 3 ad groups, 22 Phrase/Exact keywords, 47 negatives, Call + Quote Form conversions) — Campaign 23669008507",
+      "status": "Paused",
+      "startDate": null,
+      "endDate": null,
+      "dateLabel": "Ready to launch pending Google Advertiser Identity Verification",
+      "costCad": null,
+      "costNotes": "$30.00/day CAD (~$900/mo) budget configured in Google Ads; excluded from planned total here to avoid double-counting with the 2027 Option B Google Ads annual budget ($5,400.00 CAD).",
+      "source": "Google Ads API (Customer ID 384-128-6686, campaign 23669008507, updated Dec 17, 2026)",
+      "notes": "Maximize Clicks with $4.00 CAD max CPC cap; UTM auto-tracking configured for Lead Centre. Unpause only RBS Search after Advertiser Identity Verification clears."
+    },
+    {
+      "id": "meta-2027-option-b-plan",
+      "name": "2027 Meta Ads — Spring & Fall Peak Flights (Option B)",
+      "platform": "Meta",
+      "channelDetail": "Facebook & Instagram Lead Generation — $1,000/mo across 6 peak months (Apr–Jun & Oct–Dec 2027)",
+      "status": "Planned",
+      "startDate": "2027-04-01",
+      "endDate": "2027-12-31",
+      "dateLabel": "Apr–Jun & Oct–Dec 2027 (6 months)",
+      "costCad": 6000,
+      "costNotes": "$1,000.00/mo × 6 months = $6,000.00 CAD before tax ($3,000 Q2 + $3,000 Q4).",
+      "source": "RBS 2027 Media Partners & Marketing Budget deck (Slide 13) + Package B Summary email (1a2858dcb8ff015e)",
+      "notes": "No digital spend budgeted in Q1 or Q3 in the Option B deck (note: the Dec 18, 2026 – Jan 17, 2027 $900 launch is tracked separately above)."
+    },
+    {
+      "id": "gads-2027-option-b-plan",
+      "name": "2027 Google Ads — Spring & Fall Peak Flights (Option B)",
+      "platform": "Google Ads",
+      "channelDetail": "Google Search Ads — $900/mo across 6 peak months (Apr–Jun & Oct–Dec 2027)",
+      "status": "Planned",
+      "startDate": "2027-04-01",
+      "endDate": "2027-12-31",
+      "dateLabel": "Apr–Jun & Oct–Dec 2027 (6 months)",
+      "costCad": 5400,
+      "costNotes": "$900.00/mo × 6 months = $5,400.00 CAD before tax ($2,700 Q2 + $2,700 Q4).",
+      "source": "RBS 2027 Media Partners & Marketing Budget deck (Slide 13) + Package B Summary email (1a2858dcb8ff015e)",
+      "notes": "Matches the rebuilt $30/day (~$900/mo) RBS Search campaign budget."
+    },
+    {
+      "id": "print-better-farming-ontario-2027",
+      "name": "Better Farming Ontario — Print Package (DPS + 2 Half-Pages)",
+      "platform": "Print",
+      "channelDetail": "Better Farming Ontario Magazine (AgMedia Inc., 36,704 farms / ~95,430 readers) — Feb Double-Page Spread ($3,465) + 2 Half-Page Ads ($1,750 each)",
+      "status": "Planned",
+      "startDate": "2027-02-01",
+      "endDate": "2027-09-30",
+      "dateLabel": "Feb, Apr/May & Sep 2027 issues",
+      "costCad": 6965,
+      "costNotes": "$6,965.00 CAD before tax (part of signed $7,875 Option 2 print package; OVFS full-page $910 itemized separately below). Invoiced by AgMedia Inc. at start of issue month, Net 30.",
+      "source": "Signed IO 'Signed - Better Farming Ontario 2027.pdf' (1a27b68ea2a67fc0, signed Dec 15, 2026) + Nick's Dec 11 & Dec 17 emails (1a266c9e5e1fb2b3, 1a2858dcb8ff015e)",
+      "notes": "Contact: Glenn Ruegg. Feb DPS deadlines: booking Dec 29, 2026, print-ready material Jan 5, 2027. Half pages scheduled for Spring (Apr/May) and Sep 2027."
+    },
+    {
+      "id": "print-ovfs-program-2027",
+      "name": "2027 Ottawa Valley Farm Show (OVFS) Official Program — Full-Page Ad",
+      "platform": "Print",
+      "channelDetail": "OVFS Official Show Program (Farms.com / AgMedia, 15,000+ copies East ON mail + show) — Full-Page Ad",
+      "status": "Planned",
+      "startDate": "2027-02-17",
+      "endDate": "2027-03-11",
+      "dateLabel": "Distributes Feb 17, 2027; Show Mar 9–11, 2027",
+      "costCad": 910,
+      "costNotes": "$910.00 CAD before tax (included inside signed $7,875 Better Farming Option 2 print package). Invoiced near end of Feb 2027, Net 30.",
+      "source": "Signed IO 'Signed - Farms.com OVFS.pdf' (1a27b68ea2a67fc0, signed Dec 15, 2026) + Package B Summary email (1a2858dcb8ff015e)",
+      "notes": "Show program print ad only (not an RBS exhibitor booth). Ad material deadline: Jan 29, 2027."
+    },
+    {
+      "id": "partner-farms-com-web-banners-2027",
+      "name": "Farms.com Ontario — Geo-Targeted Web Banners",
+      "platform": "Partner",
+      "channelDetail": "Farms.com Canada Website (Ontario geo-targeted) — 4 flights × 40,000 impressions (160,000 total @ $35 CPM)",
+      "status": "Planned",
+      "startDate": "2027-03-01",
+      "endDate": "2027-11-30",
+      "dateLabel": "Mar, Apr–May, Sep & Oct–Nov 2027 (4 flights)",
+      "costCad": 5600,
+      "costNotes": "$5,600.00 CAD before tax (4 × $1,400). Signed Dec 15, 2026. Invoiced monthly by Farms.com Canada around the 15th once stats are compiled, Net 30.",
+      "source": "Signed IO 'Signed - Farms.com Online.pdf' (1a27b68ea2a67fc0, signed Dec 15, 2026) + Package B Summary email (1a2858dcb8ff015e)",
+      "notes": "Contact: Glenn Ruegg. Part of the $17,475 total Better Farming / Farms.com 2027 commitment."
+    },
+    {
+      "id": "partner-farms-com-newsletter-2027",
+      "name": "Farms.com Ontario — E-Newsletter Sponsorship",
+      "platform": "Partner",
+      "channelDetail": "Farms.com Ontario E-Newsletter — Standard 300×250 Position (8 weeks @ $500/week)",
+      "status": "Planned",
+      "startDate": "2027-03-07",
+      "endDate": "2027-11-30",
+      "dateLabel": "8 weeks starting week of Mar 7, 2027",
+      "costCad": 4000,
+      "costNotes": "$4,000.00 CAD before tax (8 weeks × $500/wk). Signed Dec 15, 2026. Invoiced monthly by Farms.com Canada around the 15th, Net 30.",
+      "source": "Signed IO 'Signed - Farms.com Newsletters.pdf' (1a27b68ea2a67fc0, signed Dec 15, 2026) + Package B Summary email (1a2858dcb8ff015e)",
+      "notes": "Contact: Glenn Ruegg. Part of the $17,475 total Better Farming / Farms.com 2027 commitment."
+    },
+    {
+      "id": "print-farmers-forum-eastern-2027",
+      "name": "Farmers Forum — Eastern Ontario Edition (12× Quarter-Page Ads)",
+      "platform": "Print",
+      "channelDetail": "Farmers Forum Eastern Ontario Edition (13,300+ copies/mo via Canada Post) — 12× Quarter-Page Ads at 12x rate (15% off)",
+      "status": "Planned",
+      "startDate": "2027-01-01",
+      "endDate": "2027-12-31",
+      "dateLabel": "Jan–Dec 2027 (12 monthly issues)",
+      "costCad": 3865.8,
+      "costNotes": "$3,865.80 CAD before tax. Availability confirmed by Jamie Bush on Dec 17, 2026; Nick confirmed booking same day and requested IO.",
+      "source": "Farmers Forum email thread (1a285856ccd78a1f, 1a285a0134856cea, 1a285acc5c9ea29f, Dec 17, 2026) + RBS 2027 Deck (Slide 12)",
+      "notes": "Contact: Jamie Bush (ads@farmersforum.com). Jan issue deadline ~Jan 4, 2027. Note: The $1,029 Eastern Farm Guide full-page ad from Option B was dropped Dec 17 because layout closed; Jamie is checking on free editorial/article space instead."
+    },
+    {
+      "id": "partner-farmers-forum-web-banner-2027",
+      "name": "Farmers Forum — Website Top Banner (6 Months)",
+      "platform": "Partner",
+      "channelDetail": "FarmersForum.com (130k+ unique visitors/month) — Website Top Banner (6 months @ $550/mo)",
+      "status": "Planned",
+      "startDate": "2027-01-01",
+      "endDate": "2027-12-31",
+      "dateLabel": "6 months in 2027 (dates TBD on IO)",
+      "costCad": 3300,
+      "costNotes": "$3,300.00 CAD before tax (6 × $550/mo). Availability confirmed by Jamie Bush on Dec 17, 2026; Nick confirmed booking same day and requested IO.",
+      "source": "Farmers Forum email thread (1a285856ccd78a1f, 1a285a0134856cea, 1a285acc5c9ea29f, Dec 17, 2026) + RBS 2027 Deck (Slide 12)",
+      "notes": "Contact: Jamie Bush. Combined Farmers Forum 2027 commitment is $7,165.80 CAD (down from $8,194.80 after dropping the closed Eastern Farm Guide)."
+    },
+    {
+      "id": "print-milk-producer-dfo-2027",
+      "name": "Milk Producer (DFO) — 12× Quarter-Page Print Ads",
+      "platform": "Print",
+      "channelDetail": "Milk Producer Magazine / Dairy Farmers of Ontario (6,900 copies/issue: 4,811 producers + 2,113 industry) — 12× Quarter-Page Ads ($662/issue at 12x rate)",
+      "status": "Planned",
+      "startDate": "2027-01-01",
+      "endDate": "2027-12-31",
+      "dateLabel": "Jan–Dec 2027 (12 monthly issues)",
+      "costCad": 7944,
+      "costNotes": "$7,944.00 CAD before tax ($662 × 12 issues, Net 30). Booking requested Dec 17, 2026; awaiting IO and specs from Pat Logan.",
+      "source": "DFO email thread (1a285853a901e368, Dec 17, 2026) + RBS 2027 Deck (Slides 6 & 12) + Package B Summary (1a2858dcb8ff015e)",
+      "notes": "Contact: Pat Logan (Pat.Logan@milk.org). Starts with Jan 2027 issue (material due last week of Dec 2026; distributes 2nd week of Feb 2027). Free editorial possible."
+    },
+    {
+      "id": "print-consumables-2027",
+      "name": "2027 Printable Marketing Consumables",
+      "platform": "Print",
+      "channelDetail": "Brochures, trifolds, and business cards ($375/quarter)",
+      "status": "Planned",
+      "startDate": "2027-01-01",
+      "endDate": "2027-12-31",
+      "dateLabel": "Q1–Q4 2027 ($375/quarter)",
+      "costCad": 1500,
+      "costNotes": "$1,500.00 CAD before tax ($375/quarter) budgeted in Option B.",
+      "source": "RBS 2027 Media Partners & Marketing Budget deck (Slide 10) + Package B Summary email (1a2858dcb8ff015e)",
+      "notes": "Included in all 2027 budget options (A–D)."
+    },
+    {
+      "id": "partner-trade-shows-booth-2027",
+      "name": "2027 Agricultural Trade Shows + Exhibitor Booth",
+      "platform": "Partner",
+      "channelDetail": "Trade show exhibitor fees ($10,000–$15,000, pencilled 50% Q1 / 50% Q3) + one-time exhibitor booth ($3,000 in Q1)",
+      "status": "Planned",
+      "startDate": "2027-01-01",
+      "endDate": "2027-09-30",
+      "dateLabel": "Q1 & Q3 2027 (specific shows TBD)",
+      "costCad": 13000,
+      "costNotes": "Budgeted range $13,000.00–$18,000.00 CAD before tax (low estimate $13,000 used in totals; high estimate adds $5,000). Not yet contracted.",
+      "source": "RBS 2027 Media Partners & Marketing Budget deck (Slide 15) + Package B Summary email (1a2858dcb8ff015e)",
+      "notes": "No specific trade show booths or dates are contracted yet. (OVFS Official Program ad above is print-only, not a booth.)"
+    }
+  ]
+}
