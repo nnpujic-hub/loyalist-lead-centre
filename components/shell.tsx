@@ -10,6 +10,8 @@ export function Shell({ demo = false, children }: { demo?: boolean; children: Re
   const router = useRouter();
   const pathname = usePathname();
   const marketing = pathname.startsWith("/marketing");
+  const advertising = pathname.startsWith("/advertising");
+  const section = advertising ? "Advertising" : marketing ? "Marketing" : "Sales desk";
 
   async function signOut() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -33,7 +35,7 @@ export function Shell({ demo = false, children }: { demo?: boolean; children: Re
                 Lead Centre
               </span>
               <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.16em] text-navy">
-                {marketing ? "Marketing" : "Sales desk"}
+                {section}
               </span>
             </span>
           </Link>
@@ -54,6 +56,13 @@ export function Shell({ demo = false, children }: { demo?: boolean; children: Re
               className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-xl px-3 text-sm font-semibold ${marketing ? "bg-ink text-white" : "text-navy hover:bg-paper"}`}
             >
               Marketing
+            </Link>
+            <Link
+              href="/advertising"
+              aria-current={advertising ? "page" : undefined}
+              className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-xl px-3 text-sm font-semibold ${advertising ? "bg-ink text-white" : "text-navy hover:bg-paper"}`}
+            >
+              Advertising
             </Link>
             <Link
               href="/reports"
@@ -83,9 +92,11 @@ export function Shell({ demo = false, children }: { demo?: boolean; children: Re
       <footer className="mx-auto max-w-6xl px-4 py-8 text-xs leading-5 text-muted">
         <p>Rural Building Solutions, a Loyalist Homes Group company. Times shown in Eastern Time (America/Toronto).</p>
         <p className="mt-1">
-          {marketing
-            ? "Partner notes stay on the relationship so the next person can pick it up."
-            : "Calls, messages, and notes stay on the lead so the next person can pick it up."}
+          {advertising
+            ? "Ad spend from November 2026 on stays in this log. Sales leads are not changed."
+            : marketing
+              ? "Partner notes stay on the relationship so the next person can pick it up."
+              : "Calls, messages, and notes stay on the lead so the next person can pick it up."}
         </p>
       </footer>
     </div>
