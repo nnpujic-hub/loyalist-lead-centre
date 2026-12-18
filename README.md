@@ -87,7 +87,7 @@ Bob Taylor (`bob@ruralbuildingsolutions.ca`) gets an email when a lead lands in 
 Two paths send the same email, and both refuse to send it twice for one record:
 
 - `POST /api/webhooks/new-lead-notify` with `{ "recordId": "rec..." }` for the record the automation just created.
-- `GET /api/webhooks/new-lead-notify` on a Vercel cron (`*/5 * * * *` in `vercel.json`) for any recent Leads row that is still unmarked.
+- `GET /api/webhooks/new-lead-notify` on a Vercel cron (`0 12 * * *` in `vercel.json`, noon UTC) for any recent Leads row that is still unmarked.
 
 The route is public in `proxy.ts` (no session cookie) and rejects any request that does not send `Authorization: Bearer <CRON_SECRET>` or `x-lead-notify-secret`. Vercel Cron sends the bearer header when `CRON_SECRET` is set. Demo mode and `LEAD_NOTIFY_DISABLE=true` do not send.
 
@@ -97,7 +97,7 @@ The poller only considers rows created after `NEW_LEAD_NOTIFY_SINCE` (default `2
 
 The subject is `New Lead: <Lead Name> (<Source / Platform>)`. The body lists name, phone, email, location (postal code), source / platform, campaign / ad name, form name, and notes / project details (client comments, then notes), plus a button to the desk.
 
-On Vercel, set `CRON_SECRET` and either `RESEND_API_KEY` plus `LEAD_NOTIFY_FROM`, or `GMAIL_USER` plus `GMAIL_APP_PASSWORD`. Hobby cron schedules that run more than once a day are rejected; use a daily schedule and set `NEW_LEAD_NOTIFY_LOOKBACK_HOURS` to at least 36, or add the Airtable script below so the email does not wait for the poller.
+On Vercel, set `CRON_SECRET` and either `RESEND_API_KEY` plus `LEAD_NOTIFY_FROM`, or `GMAIL_USER` plus `GMAIL_APP_PASSWORD`. This project is on the Hobby plan, which only allows a cron that runs once a day, so `vercel.json` uses noon UTC. That sweep catches anything still unmarked from the last 36 hours. The Airtable script below is what emails Bob when the lead lands. On Pro, the schedule can be `*/5 * * * *`.
 
 After this is deployed, add a **Run a script** step inside both branches of automation `wflEQPNlIXim0LRoc`, after the Create record step. Give the script an input variable `recordId` set to that step's record id, and an automation secret `CRON_SECRET` with the same value as Vercel.
 
