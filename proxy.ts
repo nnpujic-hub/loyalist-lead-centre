@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { isPublicPath } from "@/lib/public-paths";
 import { SESSION_COOKIE, readSession } from "@/lib/session";
 
 export function proxy(request: NextRequest) {
@@ -11,9 +12,7 @@ export function proxy(request: NextRequest) {
     session = null;
   }
 
-  // JotForm posts the RBS quote form with a shared secret, not a session cookie.
-  const isPublic =
-    pathname === "/login" || pathname === "/api/auth/login" || pathname === "/api/webhooks/jotform";
+  const isPublic = isPublicPath(pathname);
 
   if (!session && !isPublic) {
     if (pathname.startsWith("/api/")) {

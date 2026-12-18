@@ -235,6 +235,7 @@ test("Airtable create payload sets typecast true and stays on the Leads table", 
     token: process.env.AIRTABLE_TOKEN,
     demo: process.env.DEMO_MODE,
     secret: process.env.JOTFORM_WEBHOOK_SECRET,
+    cron: process.env.CRON_SECRET,
     fetch: globalThis.fetch,
   };
   process.env.AIRTABLE_BASE_ID = "app6E9VKmqQAaAu4j";
@@ -242,6 +243,7 @@ test("Airtable create payload sets typecast true and stays on the Leads table", 
   process.env.AIRTABLE_TOKEN = "pat_test_not_real";
   process.env.DEMO_MODE = "";
   process.env.JOTFORM_WEBHOOK_SECRET = SECRET;
+  delete process.env.CRON_SECRET;
 
   let called = 0;
   let posted = "";
@@ -318,6 +320,7 @@ test("Airtable create payload sets typecast true and stays on the Leads table", 
     restoreEnv("AIRTABLE_TOKEN", previous.token);
     restoreEnv("DEMO_MODE", previous.demo);
     restoreEnv("JOTFORM_WEBHOOK_SECRET", previous.secret);
+    restoreEnv("CRON_SECRET", previous.cron);
   }
 });
 
