@@ -11,7 +11,9 @@ export function proxy(request: NextRequest) {
     session = null;
   }
 
-  const isPublic = pathname === "/login" || pathname === "/api/auth/login";
+  // JotForm posts the RBS quote form with a shared secret, not a session cookie.
+  const isPublic =
+    pathname === "/login" || pathname === "/api/auth/login" || pathname === "/api/webhooks/jotform";
 
   if (!session && !isPublic) {
     if (pathname.startsWith("/api/")) {
