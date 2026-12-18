@@ -11,7 +11,8 @@ export function Shell({ demo = false, children }: { demo?: boolean; children: Re
   const pathname = usePathname();
   const marketing = pathname.startsWith("/marketing");
   const advertising = pathname.startsWith("/advertising");
-  const section = advertising ? "Advertising" : marketing ? "Marketing" : "Sales desk";
+  const help = pathname.startsWith("/help");
+  const section = help ? "Help" : advertising ? "Advertising" : marketing ? "Marketing" : "Sales desk";
 
   async function signOut() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -21,15 +22,15 @@ export function Shell({ demo = false, children }: { demo?: boolean; children: Re
 
   return (
     <div className="min-h-dvh">
-      <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">
+      <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 print:hidden">
         Skip to content
       </a>
-      <header className="sticky top-0 z-20 border-b border-line bg-white">
+      <header className="sticky top-0 z-20 border-b border-line bg-white print:hidden">
         <div className="h-1.5 bg-black" />
         <div className="h-1 bg-accent" />
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
           <Link href="/" className="flex min-w-0 items-center gap-3">
-            <BrandMark className="h-16 w-auto sm:h-20" />
+            <BrandMark className="h-12 w-auto sm:h-20" />
             <span className="hidden min-w-0 sm:block">
               <span className="block font-display text-xl uppercase leading-none tracking-wide text-ink">
                 Lead Centre
@@ -46,33 +47,50 @@ export function Shell({ demo = false, children }: { demo?: boolean; children: Re
             <Link
               href="/"
               aria-current={pathname === "/" ? "page" : undefined}
-              className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-xl px-3 text-sm font-semibold ${pathname === "/" ? "bg-ink text-white" : "text-navy hover:bg-paper"}`}
+              className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-xl px-2 text-sm font-semibold sm:px-3 ${pathname === "/" ? "bg-ink text-white" : "text-navy hover:bg-paper"}`}
             >
               Leads
             </Link>
             <Link
               href="/marketing"
               aria-current={marketing ? "page" : undefined}
-              className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-xl px-3 text-sm font-semibold ${marketing ? "bg-ink text-white" : "text-navy hover:bg-paper"}`}
+              className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-xl px-2 text-sm font-semibold sm:px-3 ${marketing ? "bg-ink text-white" : "text-navy hover:bg-paper"}`}
             >
               Marketing
             </Link>
             <Link
               href="/advertising"
               aria-current={advertising ? "page" : undefined}
-              className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-xl px-3 text-sm font-semibold ${advertising ? "bg-ink text-white" : "text-navy hover:bg-paper"}`}
+              className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-xl px-2 text-sm font-semibold sm:px-3 ${advertising ? "bg-ink text-white" : "text-navy hover:bg-paper"}`}
             >
               Advertising
             </Link>
             <Link
               href="/reports"
               aria-current={pathname.startsWith("/reports") ? "page" : undefined}
-              className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-xl px-3 text-sm font-semibold ${pathname.startsWith("/reports") ? "bg-ink text-white" : "text-navy hover:bg-paper"}`}
+              className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-xl px-2 text-sm font-semibold sm:px-3 ${pathname.startsWith("/reports") ? "bg-ink text-white" : "text-navy hover:bg-paper"}`}
             >
               Reports
             </Link>
           </nav>
           <div className="ml-auto flex items-center gap-2 sm:order-3 sm:ml-0 sm:gap-3">
+            <Link
+              href="/help"
+              aria-current={help ? "page" : undefined}
+              className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 text-sm font-semibold sm:px-3 ${
+                help
+                  ? "border-accent bg-accent text-white"
+                  : "border-accent bg-white text-accent hover:bg-accent hover:text-white"
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-current text-xs font-bold leading-none"
+              >
+                ?
+              </span>
+              <span className="sr-only sm:not-sr-only">Help</span>
+            </Link>
             {demo ? (
               <span className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-accent">
                 Demo
@@ -89,7 +107,7 @@ export function Shell({ demo = false, children }: { demo?: boolean; children: Re
         </div>
       </header>
       {children}
-      <footer className="mx-auto max-w-6xl px-4 py-8 text-xs leading-5 text-muted">
+      <footer className="mx-auto max-w-6xl px-4 py-8 text-xs leading-5 text-muted print:hidden">
         <p>Rural Building Solutions, a Loyalist Homes Group company. Times shown in Eastern Time (America/Toronto).</p>
         <p className="mt-1">
           {advertising
