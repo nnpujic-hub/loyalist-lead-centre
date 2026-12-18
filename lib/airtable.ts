@@ -281,6 +281,26 @@ export async function patchAirtableRecord(id: string, fields: Record<string, unk
   return presentRecord(record);
 }
 
+/**
+ * Inserts one Leads row. `typecast: true` adds a missing single-select choice
+ * such as Source "Google Ads" instead of rejecting the write.
+ * The URL is the Leads collection only, so META Leads cannot be targeted.
+ */
+export async function createAirtableRecord(payload: {
+  fields: Record<string, unknown>;
+  typecast: boolean;
+}): Promise<{ id: string }> {
+  if (payload.typecast !== true) {
+    throw new LeadError("New leads are created with typecast so select options can be added.", 500);
+  }
+  const record = await airtableFetch<AirtableRecord>(leadsCollectionUrl(), {
+    method: "POST",
+    body: JSON.stringify({ fields: payload.fields, typecast: true }),
+  });
+  if (!record?.id) throw new LeadError("Airtable did not return a new lead.", 502);
+  return { id: record.id };
+}
+
 export function assigneeDirectory(): Assignee[] {
   return [...knownAssignees.values()].sort((a, b) => a.name.localeCompare(b.name, "en-CA"));
 }
