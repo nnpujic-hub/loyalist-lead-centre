@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <style>
+      .font { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; }
+      .title { font-size: 46px; font-weight: 700; fill: #14171A; }
+      .subtitle { font-size: 22px; font-weight: 400; fill: #53606E; }
+      .step-badge { font-size: 15px; font-weight: 700; fill: #FFFFFF; letter-spacing: 1.4px; }
+      .col-title { font-size: 24px; font-weight: 700; fill: #14171A; }
+      .card-title { font-size: 21px; font-weight: 700; fill: #14171A; }
+      .card-sub { font-size: 16px; font-weight: 400; fill: #53606E; }
+      .hub-title { font-size: 26px; font-weight: 700; fill: #FFFFFF; }
+      .hub-sub { font-size: 16px; font-weight: 400; fill: #F4D2D4; }
+      .bullet-title { font-size: 19px; font-weight: 700; fill: #14171A; }
+      .bullet-desc { font-size: 16px; font-weight: 400; fill: #4A5568; }
+      .pill-text { font-size: 15px; font-weight: 700; fill: #14171A; }
+      .pill-text-white { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+      .footer-bold { font-size: 19px; font-weight: 700; fill: #FFFFFF; }
+      .footer-text { font-size: 18px; font-weight: 400; fill: #E2E8F0; }
+      .brand-tag { font-size: 15px; font-weight: 700; fill: #E8121A; letter-spacing: 2px; }
+    </style>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="114%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shadow-strong" x="-8%" y="-8%" width="116%" height="118%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow-red" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1,1 L10,6 L1,11 z" fill="#E8121A"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1,1 L10,6 L1,11 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1,1 L10,6 L1,11 z" fill="#15803D"/>
+    </marker>
+  </defs>
+
+  <!-- Clean light background -->
+  <rect width="1920" height="1080" fill="#F8FAFC"/>
+  <!-- Top brand accent bar -->
+  <rect width="1920" height="10" fill="#E8121A"/>
+
+  <!-- Header -->
+  <text x="80" y="72" class="font brand-tag">RURAL BUILDING SOLUTIONS  ·  LEAD PIPELINE</text>
+  <text x="80" y="128" class="font title">From Lead Sources to Accurate Reporting</text>
+  <text x="80" y="166" class="font subtitle">Every inquiry enters the RBS Lead Centre, gets actioned in one place, and automatically feeds live reporting.</text>
+
+  <!-- Divider line -->
+  <line x1="80" y1="196" x2="1840" y2="196" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- ================= STAGE 1: LEAD SOURCES ================= -->
+  <rect x="80" y="232" width="164" height="34" rx="17" fill="#334155"/>
+  <text x="162" y="254" text-anchor="middle" class="font step-badge">1. SOURCES</text>
+
+  <!-- Card 1A: Meta -->
+  <g filter="url(#shadow)">
+    <rect x="80" y="288" width="330" height="118" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="80" y="288" width="10" height="118" rx="5" fill="#1877F2"/>
+    <circle cx="132" cy="347" r="24" fill="#EFF6FF"/>
+    <text x="132" y="355" text-anchor="middle" class="font" font-size="22" font-weight="700" fill="#1877F2">M</text>
+    <text x="172" y="340" class="font card-title">Meta Ads</text>
+    <text x="172" y="368" class="font card-sub">Facebook &amp; Instagram</text>
+    <text x="172" y="390" class="font card-sub">lead forms</text>
+  </g>
+
+  <!-- Card 1B: Google -->
+  <g filter="url(#shadow)">
+    <rect x="80" y="430" width="330" height="118" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="80" y="430" width="10" height="118" rx="5" fill="#EA4335"/>
+    <circle cx="132" cy="489" r="24" fill="#FEF2F2"/>
+    <text x="132" y="497" text-anchor="middle" class="font" font-size="22" font-weight="700" fill="#EA4335">G</text>
+    <text x="172" y="482" class="font card-title">Google Ads</text>
+    <text x="172" y="510" class="font card-sub">Search ads &amp; landing</text>
+    <text x="172" y="532" class="font card-sub">page conversions</text>
+  </g>
+
+  <!-- Card 1C: Website -->
+  <g filter="url(#shadow)">
+    <rect x="80" y="572" width="330" height="118" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="80" y="572" width="10" height="118" rx="5" fill="#0F172A"/>
+    <circle cx="132" cy="631" r="24" fill="#F1F5F9"/>
+    <text x="132" y="639" text-anchor="middle" class="font" font-size="20" font-weight="700" fill="#0F172A">W</text>
+    <text x="172" y="624" class="font card-title">RBS Website</text>
+    <text x="172" y="652" class="font card-sub">Direct quote &amp; contact</text>
+    <text x="172" y="674" class="font card-sub">inquiries</text>
+  </g>
+
+  <!-- Card 1D: Jotform -->
+  <g filter="url(#shadow)">
+    <rect x="80" y="714" width="330" height="118" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="80" y="714" width="10" height="118" rx="5" fill="#FF6100"/>
+    <circle cx="132" cy="773" r="24" fill="#FFF7ED"/>
+    <text x="132" y="781" text-anchor="middle" class="font" font-size="22" font-weight="700" fill="#FF6100">J</text>
+    <text x="172" y="766" class="font card-title">Jotform</text>
+    <text x="172" y="794" class="font card-sub">Project intake &amp;</text>
+    <text x="172" y="816" class="font card-sub">building spec forms</text>
+  </g>
+
+  <!-- Connectors: 4 Sources -> Central Spine -> RBS Lead Centre -->
+  <path d="M410,347 L454,347 L454,560" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M410,489 L454,489" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M410,631 L454,631" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M410,773 L454,773 L454,560" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="454" y1="560" x2="508" y2="560" stroke="#E8121A" stroke-width="4.5" marker-end="url(#arrow-red)"/>
+
+  <!-- ================= STAGE 2: RBS LEAD CENTRE ================= -->
+  <rect x="520" y="232" width="194" height="34" rx="17" fill="#E8121A"/>
+  <text x="617" y="254" text-anchor="middle" class="font step-badge">2. INTAKE HUB</text>
+
+  <g filter="url(#shadow-strong)">
+    <rect x="520" y="288" width="380" height="544" rx="20" fill="#FFFFFF" stroke="#E8121A" stroke-width="2.5"/>
+    <!-- Red Header Banner -->
+    <path d="M520,308 Q520,288 540,288 L880,288 Q900,288 900,308 L900,398 L520,398 Z" fill="#E8121A"/>
+    <text x="554" y="340" class="font hub-title">RBS Lead Centre</text>
+    <text x="554" y="370" class="font hub-sub">One central pipeline for every inquiry</text>
+
+    <!-- Feature 1 -->
+    <circle cx="566" cy="452" r="14" fill="#FEE2E2"/>
+    <text x="566" y="458" text-anchor="middle" class="font" font-size="16" font-weight="700" fill="#E8121A">1</text>
+    <text x="594" y="449" class="font bullet-title">Arrives Automatically</text>
+    <text x="594" y="474" class="font bullet-desc">Every new inquiry lands as</text>
+    <text x="594" y="496" class="font bullet-desc">Unread — zero manual copy-paste</text>
+
+    <!-- Feature 2 -->
+    <circle cx="566" cy="560" r="14" fill="#FEE2E2"/>
+    <text x="566" y="566" text-anchor="middle" class="font" font-size="16" font-weight="700" fill="#E8121A">2</text>
+    <text x="594" y="557" class="font bullet-title">Tagged by Source</text>
+    <text x="594" y="582" class="font bullet-desc">Meta, Google, Website, or Jotform</text>
+    <text x="594" y="604" class="font bullet-desc">tracked from day one</text>
+
+    <!-- Feature 3 -->
+    <circle cx="566" cy="668" r="14" fill="#FEE2E2"/>
+    <text x="566" y="674" text-anchor="middle" class="font" font-size="16" font-weight="700" fill="#E8121A">3</text>
+    <text x="594" y="665" class="font bullet-title">Full Contact &amp; Details</text>
+    <text x="594" y="690" class="font bullet-desc">Name, phone, email, location,</text>
+    <text x="594" y="712" class="font bullet-desc">and project notes in one view</text>
+
+    <!-- Status Badge Strip -->
+    <rect x="550" y="750" width="320" height="52" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+    <text x="710" y="782" text-anchor="middle" class="font" font-size="16" font-weight="700" fill="#B91C1C">Nothing falls through the cracks</text>
+  </g>
+
+  <!-- Arrow: Stage 2 -> Stage 3 -->
+  <line x1="900" y1="560" x2="976" y2="560" stroke="#334155" stroke-width="4.5" marker-end="url(#arrow-dark)"/>
+
+  <!-- ================= STAGE 3: TEAM ACTIONING ================= -->
+  <rect x="990" y="232" width="186" height="34" rx="17" fill="#1E293B"/>
+  <text x="1083" y="254" text-anchor="middle" class="font step-badge">3. ACTIONED</text>
+
+  <g filter="url(#shadow-strong)">
+    <rect x="990" y="288" width="380" height="544" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <!-- Dark Header Banner -->
+    <path d="M990,308 Q990,288 1010,288 L1350,288 Q1370,288 1370,308 L1370,398 L990,398 Z" fill="#1E293B"/>
+    <text x="1024" y="340" class="font hub-title">Actioned by Team</text>
+    <text x="1024" y="370" class="font" font-size="16" fill="#CBD5E1">Every touchpoint logged in real time</text>
+
+    <!-- Action Buttons Preview -->
+    <text x="1024" y="438" class="font bullet-title">1. Reach Out Directly</text>
+    <rect x="1024" y="456" width="96" height="38" rx="10" fill="#1E293B"/>
+    <text x="1072" y="481" text-anchor="middle" class="font pill-text-white">Call</text>
+    <rect x="1132" y="456" width="102" height="38" rx="10" fill="#1E293B"/>
+    <text x="1183" y="481" text-anchor="middle" class="font pill-text-white">Email</text>
+    <rect x="1246" y="456" width="96" height="38" rx="10" fill="#1E293B"/>
+    <text x="1294" y="481" text-anchor="middle" class="font pill-text-white">Chat</text>
+    <text x="1024" y="522" class="font bullet-desc">Actions auto-log with exact timestamps</text>
+
+    <!-- Stage Updates -->
+    <text x="1024" y="576" class="font bullet-title">2. Update Lead Status</text>
+    <!-- Row 1 pills -->
+    <rect x="1024" y="594" width="96" height="34" rx="17" fill="#E2E8F0"/>
+    <text x="1072" y="616" text-anchor="middle" class="font pill-text">Read</text>
+    <rect x="1130" y="594" width="104" height="34" rx="17" fill="#DBEAFE"/>
+    <text x="1182" y="616" text-anchor="middle" class="font" font-size="15" font-weight="700" fill="#1D4ED8">Called</text>
+    <rect x="1244" y="594" width="98" height="34" rx="17" fill="#FEF3C7"/>
+    <text x="1293" y="616" text-anchor="middle" class="font" font-size="15" font-weight="700" fill="#B45309">Emailed</text>
+    <!-- Row 2 pills -->
+    <rect x="1024" y="640" width="122" height="34" rx="17" fill="#DCFCE7"/>
+    <text x="1085" y="662" text-anchor="middle" class="font" font-size="15" font-weight="700" fill="#15803D">Qualified</text>
+    <rect x="1156" y="640" width="100" height="34" rx="17" fill="#15803D"/>
+    <text x="1206" y="662" text-anchor="middle" class="font pill-text-white">Closed</text>
+    <rect x="1266" y="640" width="76" height="34" rx="17" fill="#F1F5F9"/>
+    <text x="1304" y="662" text-anchor="middle" class="font" font-size="14" font-weight="700" fill="#64748B">N/Q</text>
+
+    <!-- Notes & Follow-up -->
+    <text x="1024" y="720" class="font bullet-title">3. Add Notes &amp; Next Steps</text>
+    <text x="1024" y="746" class="font bullet-desc">Full activity history stays attached</text>
+    <text x="1024" y="768" class="font bullet-desc">to the lead for seamless handoffs</text>
+  </g>
+
+  <!-- Arrow: Stage 3 -> Stage 4 -->
+  <line x1="1370" y1="560" x2="1446" y2="560" stroke="#15803D" stroke-width="4.5" marker-end="url(#arrow-green)"/>
+
+  <!-- ================= STAGE 4: ACCURATE REPORTING ================= -->
+  <rect x="1460" y="232" width="212" height="34" rx="17" fill="#15803D"/>
+  <text x="1566" y="254" text-anchor="middle" class="font step-badge">4. REPORTING</text>
+
+  <g filter="url(#shadow-strong)">
+    <rect x="1460" y="288" width="380" height="544" rx="20" fill="#FFFFFF" stroke="#15803D" stroke-width="2.5"/>
+    <!-- Green Header Banner -->
+    <path d="M1460,308 Q1460,288 1480,288 L1820,288 Q1840,288 1840,308 L1840,398 L1460,398 Z" fill="#15803D"/>
+    <text x="1494" y="340" class="font hub-title">Accurate Reporting</text>
+    <text x="1494" y="370" class="font" font-size="16" fill="#DCFCE7">Real data to guide 2027 ad spend</text>
+
+    <!-- Metric 1 -->
+    <rect x="1492" y="426" width="316" height="82" rx="12" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.5"/>
+    <text x="1514" y="458" class="font bullet-title">Lead Volume by Channel</text>
+    <text x="1514" y="486" class="font bullet-desc">Exact counts from Meta, Google,</text>
+    <text x="1514" y="502" class="font bullet-desc"></text>
+
+    <!-- Metric 2 -->
+    <rect x="1492" y="528" width="316" height="82" rx="12" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.5"/>
+    <text x="1514" y="560" class="font bullet-title">Speed-to-Lead</text>
+    <text x="1514" y="588" class="font bullet-desc">Real response times from logged</text>
+
+    <!-- Metric 3 -->
+    <rect x="1492" y="630" width="316" height="82" rx="12" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.5"/>
+    <text x="1514" y="662" class="font bullet-title">Quality &amp; Conversions</text>
+    <text x="1514" y="690" class="font bullet-desc">Qualified vs. Non-Qualified &amp; Closed</text>
+
+    <!-- Metric 4 -->
+    <rect x="1492" y="732" width="316" height="72" rx="12" fill="#14532D"/>
+    <text x="1650" y="764" text-anchor="middle" class="font" font-size="18" font-weight="700" fill="#FFFFFF">True Marketing ROI</text>
+    <text x="1650" y="789" text-anchor="middle" class="font" font-size="14" fill="#BBF7D0">Know which channels sell buildings</text>
+  </g>
+
+  <!-- Fix subtle second-line text inside Metric 1 & 2 cleanly -->
+  <rect x="1493" y="427" width="314" height="80" rx="11" fill="#F0FDF4"/>
+  <text x="1514" y="456" class="font bullet-title">Lead Volume by Channel</text>
+  <text x="1514" y="482" class="font bullet-desc">Meta, Google, Website &amp; Jotform</text>
+
+  <rect x="1493" y="529" width="314" height="80" rx="11" fill="#F0FDF4"/>
+  <text x="1514" y="558" class="font bullet-title">Speed-to-Lead</text>
+  <text x="1514" y="584" class="font bullet-desc">Response times from activity logs</text>
+
+  <!-- Bottom Callout Banner -->
+  <rect x="80" y="886" width="1760" height="114" rx="18" fill="#14171A"/>
+  <rect x="80" y="886" width="12" height="114" rx="6" fill="#E8121A"/>
+  <text x="126" y="934" class="font footer-bold">The Rule That Makes It Work:</text>
+  <text x="126" y="968" class="font footer-text">When every lead is worked and updated inside the RBS Lead Centre, reporting updates automatically — giving leadership clear, trustworthy numbers.</text>
+
+  <!-- Subtle bottom-right credit -->
+  <text x="1840" y="1044" text-anchor="end" class="font" font-size="15" fill="#94A3B8">RBS Lead Centre Workflow</text>
+</svg>

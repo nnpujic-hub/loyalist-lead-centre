@@ -210,6 +210,10 @@ Leave the table empty to keep showing the verified log. To replace one verified 
 
 `/reports` summarizes response speed for the signed-in team. The default range is the last 30 days. A lead counts as contacted at the earliest of Called At, Messaged At, and Emailed At. Created time is Meta Created At, then a parseable Lead Created Time, then the Airtable record time. Rates show n/a when the range has no leads.
 
+## Help
+
+`/help` is the one-page guide for the sales team. The Help button in the header opens it from any signed-in screen. It covers how Meta Ads, Google Ads, website quotes, and Jotform submissions arrive as Unread, the Call, Facebook, and Email buttons, the Lead Status colours, and the rule that Reports follows work done on the lead. The lead-flow diagram is on the page, and it can be opened full size or printed.
+
 ## What the desk writes
 
 Actions update Leads only, with `typecast: true` where a select or collaborator value is sent:
