@@ -67,8 +67,57 @@ Phone:
 | `TEAM_PASSWORD` | Server only | Shared sales-team password |
 | `SESSION_SECRET` | Server only | Signs the `lh_session` httpOnly cookie |
 | `DEMO_MODE` | Server only | `true` uses sample leads and never calls Airtable |
+| `NEW_LEAD_NOTIFY_EMAILS` | Server only | Who gets a new-lead email. Defaults to `bob@ruralbuildingsolutions.ca`. Comma-separate addresses to add people. |
+| `CRON_SECRET` | Server only | Shared secret for the cron poller and `POST /api/webhooks/new-lead-notify` |
+| `RESEND_API_KEY` | Server only | Resend API key. Used when set, ahead of Gmail. |
+| `LEAD_NOTIFY_FROM` | Server only | From address. Required for Resend. A verified sender on that account. |
+| `GMAIL_USER` | Server only | Gmail address used when Resend is not set |
+| `GMAIL_APP_PASSWORD` | Server only | Gmail app password for `GMAIL_USER` |
+| `NEW_LEAD_NOTIFY_SINCE` | Server only | Optional. Poller ignores Leads created before this time. Defaults to `2026-12-18T00:00:00.000Z`. |
+| `NEW_LEAD_NOTIFY_LOOKBACK_HOURS` | Server only | Optional. Poller window in hours. Defaults to 36, maximum 168. |
+| `LEAD_CENTRE_URL` | Server only | Optional. Link in the email. Defaults to `https://loyalist-lead-centre.vercel.app`. |
+| `LEAD_NOTIFY_DISABLE` | Server only | Optional. `true` logs and does not send. |
 
-Do not put the token, password, or session secret in `NEXT_PUBLIC_` variables. The browser talks only to the Next.js API routes.
+Do not put the token, password, session secret, cron secret, or email credentials in `NEXT_PUBLIC_` variables. The browser talks only to the Next.js API routes.
+
+## New lead email
+
+Bob Taylor (`bob@ruralbuildingsolutions.ca`) gets an email when a lead lands in Leads. Lead Centre does not create those rows. Meta Instant Form leads arrive in META Leads through Zapier, and Airtable automation `wflEQPNlIXim0LRoc` copies a new row into Leads. There is no lead-creation API route in this app.
+
+Two paths send the same email, and both refuse to send it twice for one record:
+
+- `POST /api/webhooks/new-lead-notify` with `{ "recordId": "rec..." }` for the record the automation just created.
+- `GET /api/webhooks/new-lead-notify` on a Vercel cron (`*/5 * * * *` in `vercel.json`) for any recent Leads row that is still unmarked.
+
+The route is public in `proxy.ts` (no session cookie) and rejects any request that does not send `Authorization: Bearer <CRON_SECRET>` or `x-lead-notify-secret`. Vercel Cron sends the bearer header when `CRON_SECRET` is set. Demo mode and `LEAD_NOTIFY_DISABLE=true` do not send.
+
+Idempotency uses two fields on Leads: `Notification Sent At` (`fldd3BdixOQQ2awWM`) and `Notification Claim` (`fld7uIinDszO2llOT`). A send writes a claim, re-reads it, sends, then stamps `Notification Sent At`. A second call for that record does not send again. If the stamp fails after a successful send, the next call records the stamp and does not send another email. If the send fails, the claim is cleared, the error is logged, and the lead row is left in place.
+
+The poller only considers rows created after `NEW_LEAD_NOTIFY_SINCE` (default `2026-12-18T00:00:00.000Z`) and inside the lookback window, so the existing pipeline is not emailed when this turns on. Set `NEW_LEAD_NOTIFY_SINCE` to the UTC time you enable it if leads already created today should stay quiet. An explicit webhook still notifies the record it is given.
+
+The subject is `New Lead: <Lead Name> (<Source / Platform>)`. The body lists name, phone, email, location (postal code), source / platform, campaign / ad name, form name, and notes / project details (client comments, then notes), plus a button to the desk.
+
+On Vercel, set `CRON_SECRET` and either `RESEND_API_KEY` plus `LEAD_NOTIFY_FROM`, or `GMAIL_USER` plus `GMAIL_APP_PASSWORD`. Hobby cron schedules that run more than once a day are rejected; use a daily schedule and set `NEW_LEAD_NOTIFY_LOOKBACK_HOURS` to at least 36, or add the Airtable script below so the email does not wait for the poller.
+
+After this is deployed, add a **Run a script** step inside both branches of automation `wflEQPNlIXim0LRoc`, after the Create record step. Give the script an input variable `recordId` set to that step's record id, and an automation secret `CRON_SECRET` with the same value as Vercel.
+
+```javascript
+const config = input.config();
+const response = await fetch("https://loyalist-lead-centre.vercel.app/api/webhooks/new-lead-notify", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${input.secret("CRON_SECRET")}`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({ recordId: config.recordId }),
+});
+if (!response.ok) {
+  const text = await response.text();
+  throw new Error(`New lead email failed (${response.status}): ${text.slice(0, 300)}`);
+}
+```
+
+A failed script does not remove the Leads row. The cron poller will try again while the row is still inside the window and `Notification Sent At` is empty.
 
 ## Local live data
 
@@ -133,4 +182,6 @@ npm run dev
 npm run build
 npm run start
 npm run lint
+npm run typecheck
+npm run test
 ```

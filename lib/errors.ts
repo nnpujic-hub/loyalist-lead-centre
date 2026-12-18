@@ -10,14 +10,18 @@ export class LeadError extends Error {
 
 const RECORD_ID = /^rec[A-Za-z0-9]{14}$/;
 
+export function isRecordId(id: string): boolean {
+  return RECORD_ID.test(id);
+}
+
 export function assertRecordId(id: string): void {
-  if (!RECORD_ID.test(id)) {
+  if (!isRecordId(id)) {
     throw new LeadError("That lead could not be found.", 404);
   }
 }
 
 export function assertMarketingRecordId(id: string): void {
-  if (!RECORD_ID.test(id)) {
+  if (!isRecordId(id)) {
     throw new LeadError("That relationship could not be found.", 404);
   }
 }

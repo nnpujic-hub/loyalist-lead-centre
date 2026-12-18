@@ -1,6 +1,7 @@
 import "server-only";
 
 import { LeadError, assertRecordId } from "@/lib/errors";
+import { NOTIFICATION_CLAIM_FIELD, NOTIFICATION_SENT_AT_FIELD, type NotifyLead } from "@/lib/lead-notify";
 import { presentLead } from "@/lib/lead-view";
 import type { Assignee, Attachment, FieldMeta, Lead, LeadSchema } from "@/lib/types";
 
@@ -289,6 +290,88 @@ export async function findAirtableAssignee(id: string): Promise<Assignee | null>
   if (knownAssignees.has(id)) return knownAssignees.get(id) ?? null;
   await listAirtableRecords();
   return knownAssignees.get(id) ?? null;
+}
+
+function mapNotifyLead(record: AirtableRecord): NotifyLead {
+  const fields = record.fields ?? {};
+  return {
+    id: record.id,
+    createdTime: record.createdTime ?? null,
+    name: asString(fields.Name),
+    phone: asString(fields.Phone),
+    email: asString(fields.Email),
+    location: asString(fields["Postal Code"]),
+    source: asString(fields.Source),
+    platform: asString(fields.Platform),
+    platformName: asString(fields["Platform Name"]),
+    campaignName: asString(fields["Campaign Name"]),
+    adName: asString(fields["Ad Name"]),
+    adSetName: asString(fields["Ad Set Name"]),
+    formName: asString(fields["Form Name"]),
+    clientComments: asString(fields["Client Comments"]),
+    notes: asString(fields.Notes),
+    notificationSentAt: asDate(fields[NOTIFICATION_SENT_AT_FIELD]),
+    notificationClaim: asString(fields[NOTIFICATION_CLAIM_FIELD]) || null,
+  };
+}
+
+async function patchNotifyFields(id: string, fields: Record<string, unknown>): Promise<AirtableRecord> {
+  assertRecordId(id);
+  return airtableFetch<AirtableRecord>(`${leadsCollectionUrl()}/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify({ fields, typecast: true }),
+  });
+}
+
+export async function listNotifyLeads(formula: string): Promise<NotifyLead[]> {
+  const records: AirtableRecord[] = [];
+  let offset = "";
+  do {
+    const url = new URL(leadsCollectionUrl());
+    url.searchParams.set("pageSize", "100");
+    url.searchParams.set("filterByFormula", formula);
+    if (offset) url.searchParams.set("offset", offset);
+    const page = await airtableFetch<{ records?: AirtableRecord[]; offset?: string }>(url.toString());
+    records.push(...(page.records ?? []));
+    offset = page.offset ?? "";
+  } while (offset);
+  return records.map((record) => mapNotifyLead(record));
+}
+
+export async function getNotifyLead(id: string): Promise<NotifyLead | null> {
+  try {
+    assertRecordId(id);
+    const record = await airtableFetch<AirtableRecord>(`${leadsCollectionUrl()}/${id}`);
+    return mapNotifyLead(record);
+  } catch (error) {
+    if (error instanceof LeadError && error.status === 404) return null;
+    throw error;
+  }
+}
+
+export async function claimNotifyLead(id: string, claim: string): Promise<NotifyLead> {
+  await patchNotifyFields(id, { [NOTIFICATION_CLAIM_FIELD]: claim });
+  const record = await airtableFetch<AirtableRecord>(`${leadsCollectionUrl()}/${id}`);
+  return mapNotifyLead(record);
+}
+
+export async function releaseNotifyLead(id: string, expectedClaim: string): Promise<void> {
+  const current = await getNotifyLead(id);
+  if (!current || current.notificationClaim !== expectedClaim || current.notificationSentAt) return;
+  await patchNotifyFields(id, { [NOTIFICATION_CLAIM_FIELD]: null });
+}
+
+export async function markNotifyLead(id: string, iso: string, expectedClaim: string): Promise<void> {
+  const current = await getNotifyLead(id);
+  if (!current) throw new LeadError("That lead could not be found.", 404);
+  if (current.notificationSentAt) return;
+  if (current.notificationClaim !== expectedClaim) {
+    throw new LeadError("Notification claim changed before it could be saved.", 409);
+  }
+  await patchNotifyFields(id, {
+    [NOTIFICATION_SENT_AT_FIELD]: iso,
+    [NOTIFICATION_CLAIM_FIELD]: null,
+  });
 }
 
 export function optionsFromSchema(schema: LeadSchema, assignees: Assignee[]) {

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { isPublicPath } from "@/lib/public-paths";
 import { SESSION_COOKIE, readSession } from "@/lib/session";
 
 export function proxy(request: NextRequest) {
@@ -11,7 +12,7 @@ export function proxy(request: NextRequest) {
     session = null;
   }
 
-  const isPublic = pathname === "/login" || pathname === "/api/auth/login";
+  const isPublic = isPublicPath(pathname);
 
   if (!session && !isPublic) {
     if (pathname.startsWith("/api/")) {
